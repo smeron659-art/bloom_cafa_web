@@ -1,0 +1,473 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bloom Café | Good Things. Freshly Baked.</title>
+
+    <meta name="description" content="Discover artisan pastries, freshly baked bread, delicious desserts and handcrafted coffee at Bloom Café.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/home.css">
+</head>
+
+<body>
+
+<div class="bloom-app">
+
+     
+
+    <header class="header">
+
+        <a href="index.html" class="logo">
+            <img src="image/log.jpg" alt="Bloom Café Logo">
+        </a>
+
+        <nav class="main-navigation">
+             <a href="index.html" class="nav-link active">
+                Home
+            </a>
+            <a href="menu.html" class="nav-link">Menu</a>
+            <a href="about.html" class="nav-link">About Us</a>
+            <a href="locations.html" class="nav-link">Locations</a>
+            <a href="catering.html" class="nav-link">Catering</a>
+        </nav>
+
+        <div class="header-right">
+
+            <div class="search-box">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="m16 16 5 5"></path>
+                </svg>
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    placeholder="Search for treats..."
+                    aria-label="Search products">
+            </div>
+
+            <a href="cart.html" class="cart-header-icon" aria-label="Shopping cart">
+
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M2 3h2l2.5 13h12L21 7H5"></path>
+                    <circle cx="9" cy="20" r="1.5"></circle>
+                    <circle cx="18" cy="20" r="1.5"></circle>
+                </svg>
+
+                <span id="headerCartCount">0</span>
+            </a>
+
+            <span class="header-separator"></span>
+
+            <a href="login.html" class="sign-in">Sign In</a>
+
+        </div>
+
+    </header>
+
+
+     
+
+    <div class="page-layout">
+
+         
+
+        <aside class="sidebar">
+
+            <nav class="sidebar-navigation">
+
+                <a href="menu.html?category=all" class="sidebar-link selected">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                        <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                        <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                        <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+                    </svg>
+
+                    <span>All Items</span>
+                </a>
+
+                <a href="menu.html?category=pastries" class="sidebar-link">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 16c0-4 3-8 7-10l3 3c-2 4-4 7-8 9z"></path>
+                        <path d="M10 7c2-4 6-5 9-2 2 2 2 5 0 7l-5 5"></path>
+                        <path d="m7 13 4 4M12 9l4 4M16 6l3 3"></path>
+                    </svg>
+
+                    <span>Fresh Pastries</span>
+                </a>
+
+                <a href="menu.html?category=bread" class="sidebar-link">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 13c1-5 5-8 10-8 4 0 7 3 8 7-1 5-5 8-10 8-4 0-7-3-8-7z"></path>
+                        <path d="m8 8 2 3M13 6l2 3M6 13l3 3"></path>
+                    </svg>
+
+                    <span>Artisan Breads</span>
+                </a>
+
+                <a href="menu.html?category=coffee" class="sidebar-link">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 8h14v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"></path>
+                        <path d="M18 10h2a3 3 0 0 1 0 6h-3"></path>
+                        <path d="M7 3c-2 2 2 2 0 4M12 2c-2 2 2 2 0 4"></path>
+                    </svg>
+
+                    <span>Espresso &amp; Coffee</span>
+                </a>
+
+                <a href="menu.html?category=breakfast" class="sidebar-link">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 3v7M8 3v7M5 7h3M6.5 10v11"></path>
+                        <path d="M15 3c-3 4-3 8 0 9v9M15 3v9"></path>
+                        <path d="M19 3v18"></path>
+                    </svg>
+
+                    <span>Breakfast &amp; Brunch</span>
+                </a>
+
+                <a href="menu.html?category=desserts" class="sidebar-link">
+
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 12 12 4l9 8v8H3z"></path>
+                        <path d="M3 16h18M8 12h8"></path>
+                    </svg>
+
+                    <span>Desserts</span>
+                </a>
+
+            </nav>
+
+             
+
+            <div class="sidebar-botanical" aria-hidden="true">
+
+                <svg viewBox="0 0 190 220" fill="none">
+
+                    <path d="M90 220C92 174 103 125 119 65"></path>
+
+                    <path d="M94 177C55 141 30 148 31 164C33 185 67 185 94 177Z"></path>
+
+                    <path d="M101 145C139 106 163 113 156 133C150 152 126 153 101 145Z"></path>
+
+                    <path d="M118 67C91 35 103 13 119 23C133 33 130 53 118 67Z"></path>
+
+                    <path d="M118 67C127 32 153 31 157 47C160 63 139 75 118 67Z"></path>
+
+                    <path d="M118 67C82 68 76 43 93 36C109 30 119 49 118 67Z"></path>
+
+                    <path d="M118 67C146 84 139 106 121 103C104 100 104 79 118 67Z"></path>
+
+                    <path d="M118 67C95 92 74 82 81 64C87 49 106 52 118 67Z"></path>
+
+                    <path d="M90 220C64 194 43 191 14 202"></path>
+
+                    <path d="M94 193C117 170 144 169 169 179"></path>
+
+                    <path d="M53 196C37 178 27 173 11 176"></path>
+
+                </svg>
+
+            </div>
+
+        </aside>
+
+
+         
+
+        <main class="main-content">
+
+             
+
+            <section class="hero">
+
+                <img
+                    class="hero-image"
+                    src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1800&q=90"
+                    alt="Fresh coffee served at Bloom Café">
+
+                <div class="hero-overlay"></div>
+
+                <div class="hero-content">
+
+                    <h1>Bloom Café</h1>
+
+                    <p>Good Things. Freshly Baked.</p>
+
+                    <a href="menu.html" class="hero-button">
+                        Explore Our Menu
+                        <span>→</span>
+                    </a>
+
+                </div>
+
+            </section>
+
+
+             
+
+            <div class="shop-layout">
+
+                 
+
+                <section class="favorites-section">
+
+                    <div class="section-heading">
+
+                        <h2>Our Favorites</h2>
+
+                        <span class="heading-line"></span>
+
+                        <a href="menu.html" class="view-all">
+                            View All →
+                        </a>
+
+                    </div>
+
+                    <div class="product-grid" id="productGrid">
+
+                         
+
+                    </div>
+
+                </section>
+
+
+                 
+
+                <aside class="cart-panel" id="cartPanel">
+
+                    <div class="cart-title">
+
+                        <h2>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M2 3h2l2.5 13h12L21 7H5"></path>
+                                <circle cx="9" cy="20" r="1.5"></circle>
+                                <circle cx="18" cy="20" r="1.5"></circle>
+                            </svg>
+
+                            Your Cart
+                        </h2>
+
+                        <button
+                            class="close-cart"
+                            id="closeCart"
+                            aria-label="Close cart">×</button>
+
+                    </div>
+
+                    <div class="cart-list" id="cartList">
+
+                         
+
+                    </div>
+
+                    <div class="cart-bottom">
+
+                        <div class="cart-subtotal">
+                            <span>Subtotal</span>
+                            <strong id="subtotal">0 birr ETB</strong>
+                        </div>
+
+                        <a href="checkout.html" class="checkout-button">
+                            Checkout <span>→</span>
+                        </a>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+     
+
+    <section class="promotion" id="story">
+
+        <div class="promotion-image"></div>
+
+        <div class="promotion-overlay"></div>
+
+        <div class="promotion-content">
+
+            <h2>
+                A cozy corner for<br>
+                good coffee and great company.
+            </h2>
+
+            <span class="promotion-line"></span>
+
+        </div>
+
+    </section>
+
+
+     
+
+    
+<footer class="bloom-footer">
+
+     
+    <div class="footer-gold-line"></div>
+
+     
+    <div class="footer-main">
+
+         
+        <div class="footer-brand-block">
+
+            <div class="footer-logo">
+                <img src="image/log.jpg"
+                     alt="Bloom Cafe">
+            </div>
+
+            <h2>Good Things.<br>Freshly Baked.</h2>
+
+            <p>
+                A little corner of happiness, where
+                artisan pastries, beautiful coffee
+                and warm moments bloom together.
+            </p>
+
+            <div class="footer-socials">
+                <a href="#" aria-label="Instagram">ig</a>
+                <a href="#" aria-label="Facebook">f</a>
+                <a href="#" aria-label="TikTok">tk</a>
+                <a href="#" aria-label="Pinterest">p</a>
+            </div>
+
+        </div>
+
+         
+        <div class="footer-column">
+            <span class="footer-small-title">DISCOVER</span>
+            <h3>Explore Bloom</h3>
+
+            <a href="index.html">Home</a>
+            <a href="menu.html">Our Menu</a>
+            <a href="about.html">About Us</a>
+            <a href="locations.html">Locations</a>
+            <a href="catering.html">Catering</a>
+        </div>
+
+         
+        <div class="footer-column">
+            <span class="footer-small-title">WE ARE HERE</span>
+            <h3>Customer Care</h3>
+
+            <a href="contact.html">Contact Us</a>
+            <a href="account.html">My Account</a>
+            <a href="orders.html">My Orders</a>
+            <a href="delivery.html">Delivery Information</a>
+            <a href="faq.html">Frequently Asked Questions</a>
+        </div>
+
+         
+        <div class="footer-column footer-hours">
+            <span class="footer-small-title">COME SAY HELLO</span>
+            <h3>Opening Hours</h3>
+
+            <div class="hours-row">
+                <span>Monday – Friday</span>
+                <strong>8 AM – 8 PM</strong>
+            </div>
+
+            <div class="hours-row">
+                <span>Saturday</span>
+                <strong>9 AM – 9 PM</strong>
+            </div>
+
+            <div class="hours-row">
+                <span>Sunday</span>
+                <strong>9 AM – 6 PM</strong>
+            </div>
+
+            <p class="hours-note">
+                Freshly baked, every single day.
+            </p>
+        </div>
+
+    </div>
+
+     
+    <div class="footer-newsletter">
+
+        <div class="newsletter-content">
+            <span class="footer-small-title">
+                A LITTLE SOMETHING SPECIAL
+            </span>
+
+            <h2>Stay in Bloom.</h2>
+
+            <p>
+                Sweet updates, seasonal treats and
+                little moments of inspiration.
+            </p>
+        </div>
+
+        <form class="newsletter-form">
+            <input
+                type="email"
+                placeholder="Enter your email address"
+                required
+            >
+
+            <button type="submit">
+                Subscribe <span>→</span>
+            </button>
+        </form>
+
+    </div>
+
+     
+    <div class="footer-bottom">
+
+        <p>
+            © <span id="year"></span> Bloom Café.
+            Made with love and a little sweetness.
+        </p>
+
+        <div class="footer-legal">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms & Conditions</a>
+        </div>
+
+        <a href="#" class="back-to-top">
+            Back to top ↑
+        </a>
+
+    </div>
+
+     
+    <div class="footer-decoration">
+        ✿
+    </div>
+
+</footer>
+
+
+
+
+<script src="../js/products.js"></script>
+<script src="../js/main.js"></script>
+
+</body>
+</html>

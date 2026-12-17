@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout | Bloom Café</title>
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/checkout.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+     
+    <header class="checkout-header">
+
+        <a href="index.html" class="checkout-logo">
+            <img src="image/log.jpg" alt="Bloom Café">
+        </a>
+
+        <nav class="checkout-navigation">
+            <a href="index.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="about.html">About Us</a>
+            <a href="locations.html">Locations</a>
+            <a href="catering.html">Catering</a>
+        </nav>
+
+        <div class="checkout-header-actions">
+            <a href="cart.html" class="checkout-back-link">
+                <i class="fa-solid fa-cart-shopping"></i>
+                Back to Cart
+            </a>
+        </div>
+
+    </header>
+
+
+     
+    <section class="checkout-heading">
+
+        <div class="checkout-breadcrumb">
+            <a href="index.html">Home</a>
+            <i class="fa-solid fa-chevron-right"></i>
+            <a href="cart.html">Cart</a>
+            <i class="fa-solid fa-chevron-right"></i>
+            <span>Checkout</span>
+        </div>
+
+        <span class="checkout-eyebrow">YOUR BLOOM EXPERIENCE</span>
+
+        <h1>Complete Your Order</h1>
+
+        <p>
+            Whether you are enjoying Bloom Café in person
+            or from the comfort of your home, we've got you covered.
+        </p>
+
+    </section>
+
+
+     
+    <main class="checkout-container">
+
+        <form id="checkoutForm" class="checkout-form">
+
+             
+            <section class="checkout-card">
+
+                <div class="checkout-section-heading">
+                    <span class="checkout-step">01</span>
+
+                    <div>
+                        <h2>Contact Information</h2>
+                        <p>Tell us who is placing the order.</p>
+                    </div>
+                </div>
+
+                <div class="checkout-form-grid">
+
+                    <div class="checkout-field">
+                        <label for="firstName">First Name *</label>
+                        <input type="text" id="firstName" name="firstName"
+                               placeholder="Enter your first name" required>
+                    </div>
+
+                    <div class="checkout-field">
+                        <label for="lastName">Last Name *</label>
+                        <input type="text" id="lastName" name="lastName"
+                               placeholder="Enter your last name" required>
+                    </div>
+
+                    <div class="checkout-field">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email"
+                               placeholder="example@email.com">
+                    </div>
+
+                    <div class="checkout-field">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone"
+                               placeholder="Enter your phone number" required>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+             
+            <section class="checkout-card">
+
+                <div class="checkout-section-heading">
+                    <span class="checkout-step">02</span>
+
+                    <div>
+                        <h2>How Would You Like Your Order?</h2>
+                        <p>Choose dine-in or delivery.</p>
+                    </div>
+                </div>
+
+                <div class="order-type-options">
+
+                    <label class="order-type-option selected" for="dineIn">
+                        <input type="radio" id="dineIn" name="orderType"
+                               value="Dine-In" checked>
+
+                        <span class="order-type-icon">
+                            <i class="fa-solid fa-utensils"></i>
+                        </span>
+
+                        <span class="order-type-content">
+                            <strong>Dine In</strong>
+                            <small>Enjoy your meal at Bloom Café.</small>
+                        </span>
+
+                        <span class="order-type-check">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </span>
+                    </label>
+
+
+                    <label class="order-type-option" for="delivery">
+                        <input type="radio" id="delivery" name="orderType"
+                               value="Delivery">
+
+                        <span class="order-type-icon">
+                            <i class="fa-solid fa-motorcycle"></i>
+                        </span>
+
+                        <span class="order-type-content">
+                            <strong>Delivery</strong>
+                            <small>Enjoy Bloom Café at your location.</small>
+                        </span>
+
+                        <span class="order-type-check">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </span>
+                    </label>
+
+                </div>
+
+
+                 
+                <div id="dineInDetails" class="order-type-details">
+
+                    <div class="dine-in-notice">
+
+                        <div class="notice-icon">
+                            <i class="fa-solid fa-utensils"></i>
+                        </div>
+
+                        <div>
+                            <strong>Enjoy your meal at Bloom Café</strong>
+                            <p>
+                                Your waiter will receive your order
+                                and bring your food to your table.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="checkout-field">
+                        <label for="tableNumber">Table Number *</label>
+
+                        <select id="tableNumber" name="tableNumber">
+                            <option value="">Select your table</option>
+                            <option value="Table 01">Table 01</option>
+                            <option value="Table 02">Table 02</option>
+                            <option value="Table 03">Table 03</option>
+                            <option value="Table 04">Table 04</option>
+                            <option value="Table 05">Table 05</option>
+                            <option value="Table 06">Table 06</option>
+                            <option value="Table 07">Table 07</option>
+                            <option value="Table 08">Table 08</option>
+                            <option value="Table 09">Table 09</option>
+                            <option value="Table 10">Table 10</option>
+                        </select>
+
+                        <small class="field-hint">
+                            Select the table where you are sitting.
+                        </small>
+                    </div>
+
+                    <div class="payment-notice">
+                        <i class="fa-solid fa-wallet"></i>
+                        <div>
+                            <strong>Pay After Your Meal</strong>
+                            <p>
+                                Enjoy your meal first, then ask your waiter
+                                for the bill when you are ready.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                 
+                <div id="deliveryDetails" class="order-type-details" hidden>
+
+                    <div class="delivery-notice">
+
+                        <div class="notice-icon">
+                            <i class="fa-solid fa-motorcycle"></i>
+                        </div>
+
+                        <div>
+                            <strong>Delivered to your location</strong>
+                            <p>
+                                Provide your delivery details so our team
+                                can bring your order to the right place.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="checkout-field">
+                        <label for="deliveryAddress">Street Address *</label>
+                        <input type="text" id="deliveryAddress"
+                               name="deliveryAddress"
+                               placeholder="House number, street or building">
+                    </div>
+
+                    <div class="checkout-form-grid">
+
+                        <div class="checkout-field">
+                            <label for="deliveryArea">Area / Sub-city *</label>
+                            <input type="text" id="deliveryArea"
+                                   name="deliveryArea"
+                                   placeholder="Enter your area">
+                        </div>
+
+                        <div class="checkout-field">
+                            <label for="deliveryCity">City *</label>
+                            <input type="text" id="deliveryCity"
+                                   name="deliveryCity"
+                                   placeholder="Enter your city">
+                        </div>
+
+                    </div>
+
+                    <div class="checkout-field">
+                        <label for="deliveryLandmark">Nearby Landmark</label>
+                        <input type="text" id="deliveryLandmark"
+                               name="deliveryLandmark"
+                               placeholder="A nearby shop, building or landmark">
+                    </div>
+
+                    <div class="checkout-field">
+                        <label for="deliveryInstructions">Delivery Instructions</label>
+                        <textarea id="deliveryInstructions"
+                                  name="deliveryInstructions"
+                                  rows="3"
+                                  placeholder="Extra directions to help the driver find you..."></textarea>
+                    </div>
+
+                    <div class="payment-notice">
+                        <i class="fa-solid fa-money-bill-wave"></i>
+                        <div>
+                            <strong>Cash on Delivery</strong>
+                            <p>
+                                Pay the delivery person when your order arrives.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+             
+            <section class="checkout-card">
+
+                <div class="checkout-section-heading">
+                    <span class="checkout-step">03</span>
+
+                    <div>
+                        <h2>Additional Notes</h2>
+                        <p>Any special requests for your order?</p>
+                    </div>
+                </div>
+
+                <div class="checkout-field">
+                    <label for="orderNotes">Special Instructions</label>
+
+                    <textarea id="orderNotes" name="orderNotes" rows="4"
+                              placeholder="For example: less sugar, no onions, extra sauce..."></textarea>
+                </div>
+
+            </section>
+
+        </form>
+
+
+         
+        <aside class="checkout-summary">
+
+            <div class="checkout-summary-heading">
+                <i class="fa-solid fa-receipt"></i>
+                <h2>Your Order</h2>
+            </div>
+
+            <div id="checkoutItems" class="checkout-items">
+                <p class="checkout-loading">Loading your order...</p>
+            </div>
+
+            <div class="checkout-summary-calculations">
+
+                <div class="checkout-summary-row">
+                    <span>Subtotal</span>
+                    <strong id="checkoutSubtotal">0 ETB</strong>
+                </div>
+
+                <div class="checkout-summary-row">
+                    <span>Delivery Fee</span>
+                    <strong id="checkoutDelivery">0 ETB</strong>
+                </div>
+
+                <div class="checkout-summary-row">
+                    <span>Tax</span>
+                    <strong id="checkoutTax">0 ETB</strong>
+                </div>
+
+                <div class="checkout-summary-line"></div>
+
+                <div class="checkout-total-row">
+                    <span>Total</span>
+                    <strong id="checkoutTotal">0 ETB</strong>
+                </div>
+
+            </div>
+
+            <button type="submit" form="checkoutForm"
+                    class="place-order-button" id="placeOrderButton">
+
+                <span id="placeOrderText">Send Order to Waiter</span>
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </button>
+
+            <p class="checkout-terms" id="checkoutTerms">
+                Payment will be completed after your meal.
+            </p>
+
+            <div class="checkout-secure">
+                <i class="fa-solid fa-check-circle"></i>
+                Your order details are ready to submit
+            </div>
+
+        </aside>
+
+    </main>
+
+
+     
+    <footer class="checkout-footer">
+
+        <div class="checkout-footer-main">
+
+            <div class="checkout-footer-brand">
+                <img src="image/log.jpg" alt="Bloom Café">
+
+                <p>
+                    Good Things. Freshly Baked.
+                    Good coffee and lovely everyday moments.
+                </p>
+
+                <div class="checkout-socials">
+                    <a href="#" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <a href="#" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+                    <a href="#" aria-label="Telegram">
+                        <i class="fa-brands fa-telegram"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="checkout-footer-column">
+                <h3>Discover</h3>
+                <a href="index.html">Home</a>
+                <a href="menu.html">Our Menu</a>
+                <a href="about.html">About Us</a>
+                <a href="locations.html">Locations</a>
+            </div>
+
+            <div class="checkout-footer-column">
+                <h3>Customer Care</h3>
+                <a href="cart.html">Shopping Cart</a>
+                <a href="checkout.html">Checkout</a>
+                <a href="login.html">My Account</a>
+            </div>
+
+            <div class="checkout-footer-column">
+                <h3>Bloom Café</h3>
+                <p>
+                    Thank you for making Bloom Café
+                    part of your day.
+                </p>
+                <a href="catering.html">Catering Services</a>
+            </div>
+
+        </div>
+
+        <div class="checkout-footer-bottom">
+            <p>
+                © <span id="checkoutFooterYear"></span>
+                Bloom Café. All rights reserved.
+            </p>
+
+            <p>Made with care at Bloom.</p>
+        </div>
+
+    </footer>
+
+
+    <script src="../js/products.js"></script>
+    <script src="../js/checkout.js"></script>
+
+</body>
+</html>

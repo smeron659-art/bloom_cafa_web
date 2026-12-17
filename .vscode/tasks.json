@@ -1,0 +1,44 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Remove comments from all web files",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-Command",
+				"$root='C:\\Users\\Uzi\\Desktop\\bloom_cafa_a nd_restaurant - Copy'; Get-ChildItem -LiteralPath $root -Recurse -File -Include *.html,*.css,*.js | ForEach-Object { $p=$_.FullName; $t=[IO.File]::ReadAllText($p); if ($_.Extension -eq '.html') {$n=[regex]::Replace($t,'(?s)<!--.*?-->','')} elseif ($_.Extension -eq '.css') {$n=[regex]::Replace($t,'(?s)/\\*.*?\\*/','')} else {$n=$t -replace '(?m)//.*$',''; $n=[regex]::Replace($n,'(?s)/\\*.*?\\*/','')}; if($n -ne $t){[IO.File]::WriteAllText($p,$n,[Text.UTF8Encoding]::new($false))} }"
+			]
+		},
+		{
+			"label": "Remove all web comments",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"-e",
+				"const fs=require('fs'),path=require('path');const root=process.cwd();function walk(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name);if(e.isDirectory()){walk(p)}else if(/\\.(html|css|js)$/i.test(p)){const t=fs.readFileSync(p,'utf8');let n;if(/\\.html$/i.test(p))n=t.replace(/<!--[\\s\\S]*?-->/g,'');else if(/\\.css$/i.test(p))n=t.replace(/\\/\\*[\\s\\S]*?\\*\\//g,'');else n=t.replace(/\\/\\*[\\s\\S]*?\\*\\//g,'').replace(/(^|[^:'\"`])\\/\\/.*$/gm,'$1');if(n!==t)fs.writeFileSync(p,n,'utf8')}}}walk(root);"
+			]
+		},
+		{
+			"label": "Remove comments project-wide",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"-e",
+				"const fs=require('fs'),path=require('path');const root=process.cwd();function walk(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name);if(e.isDirectory()){walk(p)}else if(/\\.(html|css|js)$/i.test(p)){const t=fs.readFileSync(p,'utf8');let n=t;if(/\\.html$/i.test(p))n=t.replace(/<!--[\\s\\S]*?-->/g,'');else if(/\\.css$/i.test(p))n=t.replace(/\\/\\*[\\s\\S]*?\\*\\//g,'');else n=t.replace(/\\/\\*[\\s\\S]*?\\*\\//g,'').replace(/(^|[^:'\"`])\\/\\/.*$/gm,'$1');if(n!==t)fs.writeFileSync(p,n,'utf8')}}}walk(root);"
+			]
+		},
+		{
+			"label": "Remove comments project-wide safe",
+			"type": "shell",
+			"command": "node",
+			"args": [
+				"-e",
+				"const fs=require(\"fs\"),path=require(\"path\");const root=process.cwd();function walk(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name);if(e.isDirectory()){walk(p)}else if(/\\.(html|css|js)$/i.test(p)){const t=fs.readFileSync(p,\"utf8\");let n=t;if(/\\.html$/i.test(p))n=t.replace(/<!--[\\s\\S]*?-->/g,\" \");else if(/\\.css$/i.test(p))n=t.replace(/\\/\\*[\\s\\S]*?\\*\\//g,\" \");else n=t.replace(/\\/\\*[\\s\\S]*?\\*\\//g,\" \").replace(/(^|[^:])\\/\\/.*$/gm,\"$1\");if(n!==t)fs.writeFileSync(p,n,\"utf8\")}}}walk(root);"
+			]
+		}
+	]
+}

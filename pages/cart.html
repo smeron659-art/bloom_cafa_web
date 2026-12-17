@@ -1,0 +1,355 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shopping Cart | Bloom Café</title>
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/cart.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+     
+
+    <header class="cart-header">
+
+        <a href="index.html" class="cart-logo">
+            <img src="image/log.jpg" alt="Bloom Café Logo">
+        </a>
+
+        <nav class="cart-navigation">
+            <a href="index.html">Home</a>
+            <a href="menu.html">Menu</a>
+            <a href="about.html">About Us</a>
+            <a href="locations.html">Locations</a>
+            <a href="catering.html">Catering</a>
+        </nav>
+
+        <div class="cart-header-actions">
+
+            <a href="menu.html" class="cart-search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span>Search for treats...</span>
+            </a>
+
+            <a href="cart.html" class="cart-header-icon active" aria-label="Shopping cart">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count" id="headerCartCount">0</span>
+            </a>
+
+            <span class="cart-header-divider"></span>
+
+            <a href="login.html" class="cart-signin">Sign In</a>
+
+        </div>
+
+    </header>
+
+
+     
+
+    <section class="cart-page-heading">
+
+        <div class="cart-breadcrumb">
+            <a href="index.html">Home</a>
+            <i class="fa-solid fa-chevron-right"></i>
+            <span>Shopping Cart</span>
+        </div>
+
+        <span class="cart-eyebrow">YOUR BLOOM SELECTION</span>
+
+        <h1>Your Shopping Cart</h1>
+
+        <p>
+            A little something lovely is waiting for you.
+            Review your selections before checkout.
+        </p>
+
+    </section>
+
+
+     
+
+    <main class="shopping-cart-section">
+
+        <div class="cart-main-content">
+
+             
+
+            <div class="cart-items-panel">
+
+                <div class="cart-panel-heading">
+
+                    <div>
+                        <h2>Your Items</h2>
+                        <p id="cartItemCount">0 items in your cart</p>
+                    </div>
+
+                    <a href="menu.html" class="continue-shopping-link">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        Continue Shopping
+                    </a>
+
+                </div>
+
+
+                 
+
+                <div class="cart-items-list" id="cartItemsList">
+
+                    <div class="cart-loading">
+                        <i class="fa-solid fa-spinner fa-spin"></i>
+                        <p>Loading your cart...</p>
+                    </div>
+
+                </div>
+
+
+                 
+
+                <div class="empty-cart" id="emptyCart" hidden>
+
+                    <div class="empty-cart-icon">
+                        <i class="fa-solid fa-basket-shopping"></i>
+                    </div>
+
+                    <h2>Your Cart Is Waiting</h2>
+
+                    <p>
+                        It looks like you haven't added anything yet.
+                        Explore our menu and find something delicious.
+                    </p>
+
+                    <a href="menu.html" class="empty-cart-button">
+                        Explore Our Menu
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+             
+
+            <aside class="cart-summary">
+
+                <div class="summary-heading">
+                    <i class="fa-solid fa-receipt"></i>
+                    <h2>Order Summary</h2>
+                </div>
+
+                <div class="summary-details">
+
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <strong id="cartSubtotal">0 birr ETB</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Delivery</span>
+                        <strong id="cartDelivery">0 birr ETB</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Tax</span>
+                        <strong id="cartTax">0 birr ETB</strong>
+                    </div>
+
+                    <div class="summary-divider"></div>
+
+                    <div class="summary-total">
+                        <span>Total</span>
+                        <strong id="cartTotal">0 birr ETB</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="promo-code-area">
+
+                    <label for="promoCode">Promo Code</label>
+
+                    <div class="promo-input-row">
+                        <input
+                            type="text"
+                            id="promoCode"
+                            placeholder="Enter promo code">
+
+                        <button type="button" id="applyPromo">
+                            Apply
+                        </button>
+                    </div>
+
+                    <p class="promo-message" id="promoMessage"></p>
+
+                </div>
+
+
+                <a href="checkout.html"
+                   class="checkout-button"
+                   id="checkoutButton">
+
+                    Proceed to Checkout
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+                <div class="secure-checkout">
+                    <i class="fa-solid fa-lock"></i>
+                    <span>Secure checkout</span>
+                </div>
+
+
+                <div class="summary-note">
+
+                    <i class="fa-solid fa-heart"></i>
+
+                    <p>
+                        Thank you for choosing Bloom Café.
+                        We appreciate every order.
+                    </p>
+
+                </div>
+
+            </aside>
+
+        </div>
+
+
+         
+
+        <div class="cart-benefits">
+
+            <div class="cart-benefit-item">
+                <i class="fa-solid fa-bread-slice"></i>
+                <div>
+                    <h3>Freshly Prepared</h3>
+                    <p>Made with care for you.</p>
+                </div>
+            </div>
+
+            <div class="cart-benefit-item">
+                <i class="fa-solid fa-mug-hot"></i>
+                <div>
+                    <h3>Made with Love</h3>
+                    <p>Every little detail matters.</p>
+                </div>
+            </div>
+
+            <div class="cart-benefit-item">
+                <i class="fa-solid fa-lock"></i>
+                <div>
+                    <h3>Safe Checkout</h3>
+                    <p>Your order details stay protected.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+
+     
+
+    <footer class="cart-footer">
+
+        <div class="cart-footer-main">
+
+            <div class="cart-footer-brand">
+
+                <img src="image/log.jpg" alt="Bloom Café Logo">
+
+                <p>
+                    Good Things. Freshly Baked.
+                    Good coffee and lovely everyday moments.
+                </p>
+
+                <div class="cart-socials">
+
+                    <a href="#" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <a href="#" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+                    <a href="#" aria-label="TikTok">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="cart-footer-column">
+
+                <h3>Discover</h3>
+
+                <a href="index.html">Home</a>
+                <a href="menu.html">Our Menu</a>
+                <a href="about.html">About Us</a>
+                <a href="locations.html">Locations</a>
+                <a href="catering.html">Catering</a>
+
+            </div>
+
+
+            <div class="cart-footer-column">
+
+                <h3>Customer Care</h3>
+
+                <a href="cart.html">Shopping Cart</a>
+                <a href="login.html">My Account</a>
+                <a href="checkout.html">Checkout</a>
+
+            </div>
+
+
+            <div class="cart-footer-column">
+
+                <h3>Visit Bloom</h3>
+
+                <p>
+                    Stop by for freshly prepared coffee,
+                    delicious pastries, and lovely moments.
+                </p>
+
+                <a href="locations.html">Find Our Location →</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="cart-footer-bottom">
+
+            <p>
+                © <span id="cartFooterYear"></span> Bloom Café.
+                All rights reserved.
+            </p>
+
+            <p>Made with care at Bloom.</p>
+
+        </div>
+
+    </footer>
+
+
+    <script src="../js/products.js"></script>
+    <script src="../js/cart.js"></script>
+
+</body>
+</html>

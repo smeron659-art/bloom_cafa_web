@@ -1,0 +1,598 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Menu | Bloom Café</title>
+
+    <meta name="description"
+        content="Explore freshly baked pastries, artisan breads, delicious desserts and handcrafted coffee at Bloom Café.">
+
+     
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+     
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/home.css">
+    <link rel="stylesheet" href="../css/menu.css">
+
+</head>
+
+<body>
+
+     
+
+    <header class="header">
+
+        <a href="index.html" class="logo">
+            <img src="image/log.jpg"
+                alt="Bloom Café Logo">
+        </a>
+
+        <nav class="main-navigation">
+
+            <a href="index.html" class="nav-link">
+                Home
+            </a>
+
+            <a href="menu.html" class="nav-link active">
+                Menu
+            </a>
+
+            <a href="about.html" class="nav-link">
+                About Us
+            </a>
+
+            <a href="locations.html" class="nav-link">
+                Locations
+            </a>
+
+            <a href="catering.html" class="nav-link">
+                Catering
+            </a>
+
+        </nav>
+
+        <div class="header-right">
+
+            <label class="search-box">
+
+                <svg viewBox="0 0 24 24">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="m16 16 5 5"></path>
+                </svg>
+
+                <input
+                    type="search"
+                    id="menuSearch"
+                    placeholder="Search for treats..."
+                >
+
+            </label>
+
+            <a href="#shoppingCart" class="cart-header-icon"
+                aria-label="Shopping cart">
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M3 3h2l2.5 12h11l2-9H6"></path>
+                    <circle cx="9" cy="20" r="1"></circle>
+                    <circle cx="18" cy="20" r="1"></circle>
+                </svg>
+
+                <span id="headerCartCount">0</span>
+
+            </a>
+
+            <div class="header-separator"></div>
+
+            <a href="login.html" class="sign-in">
+                Sign In
+            </a>
+
+        </div>
+
+    </header>
+
+
+     
+
+    <div class="page-layout">
+
+         
+
+        <aside class="sidebar">
+
+            <nav class="sidebar-navigation">
+
+                <a href="#" class="sidebar-link selected"
+                    data-category="all">
+
+                    <span>▦</span>
+                    All Items
+
+                </a>
+
+                <a href="#" class="sidebar-link"
+                    data-category="pastries">
+
+                    <span>🥐</span>
+                    Fresh Pastries
+
+                </a>
+
+                <a href="#" class="sidebar-link"
+                    data-category="bread">
+
+                    <span>♧</span>
+                    Artisan Breads
+
+                </a>
+
+                <a href="#" class="sidebar-link"
+                    data-category="coffee">
+
+                    <span>☕</span>
+                    Espresso & Coffee
+
+                </a>
+
+                <a href="#" class="sidebar-link"
+                    data-category="breakfast">
+
+                    <span>♨</span>
+                    Breakfast & Brunch
+
+                </a>
+
+                <a href="#" class="sidebar-link"
+                    data-category="desserts">
+
+                    <span>♧</span>
+                    Desserts
+
+                </a>
+
+            </nav>
+
+            <div class="sidebar-botanical">
+                <svg viewBox="0 0 180 200" fill="none">
+                    <path d="M90 195 C80 150 105 100 95 40"
+                        stroke="#A4B2A3"/>
+                    <path d="M93 110 C45 75 20 105 65 125 C85 130 93 110 93 110Z"
+                        stroke="#A4B2A3"/>
+                    <path d="M95 75 C130 35 155 60 125 90 C110 100 95 75 95 75Z"
+                        stroke="#A4B2A3"/>
+                    <path d="M95 48 C65 20 80 0 98 25 C112 0 130 20 95 48Z"
+                        stroke="#A4B2A3"/>
+                </svg>
+            </div>
+
+        </aside>
+
+
+         
+
+        <main class="main-content menu-main">
+
+             
+
+            <section class="menu-hero">
+
+                <img
+                    src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1800&q=90"
+                    alt="Freshly baked artisan bread and pastries"
+                >
+
+                <div class="menu-hero-overlay"></div>
+
+                <div class="menu-hero-content">
+
+                    <span>MADE FRESH WITH LOVE</span>
+
+                    <h1>Our Menu</h1>
+
+                    <p>
+                        Discover something delicious
+                        in every little bite.
+                    </p>
+
+                    <div class="menu-hero-line"></div>
+
+                </div>
+
+            </section>
+
+
+             
+
+            <section class="menu-introduction">
+
+                <div>
+
+                    <span class="eyebrow">
+                        A TASTE OF BLOOM
+                    </span>
+
+                    <h2>
+                        Freshly Made.<br>
+                        Beautifully Served.
+                    </h2>
+
+                    <p>
+                        From golden, buttery croissants
+                        to handcrafted coffee and
+                        irresistible desserts, every
+                        treat is made to bring a little
+                        happiness to your day.
+                    </p>
+
+                </div>
+
+                <div class="menu-decoration">
+                    <span>✿</span>
+                    <p>
+                        Good food.<br>
+                        Good moments.
+                    </p>
+                </div>
+
+            </section>
+
+
+             
+
+            <section class="menu-catalog">
+
+                <div class="catalog-heading">
+
+                    <div>
+                        <span class="eyebrow">
+                            EXPLORE OUR COLLECTION
+                        </span>
+
+                        <h2>Find Your Favorite</h2>
+                    </div>
+
+                    <div class="sort-control">
+
+                        <label for="sortProducts">
+                            Sort by:
+                        </label>
+
+                        <select id="sortProducts">
+
+                            <option value="featured">
+                                Featured
+                            </option>
+
+                            <option value="low">
+                                Price: Low to High
+                            </option>
+
+                            <option value="high">
+                                Price: High to Low
+                            </option>
+
+                            <option value="name">
+                                Name: A to Z
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                 
+
+                <div class="menu-filters">
+
+                    <button class="filter-btn active"
+                        data-category="all">
+                        All Items
+                    </button>
+
+                    <button class="filter-btn"
+                        data-category="pastries">
+                        Fresh Pastries
+                    </button>
+
+                    <button class="filter-btn"
+                        data-category="bread">
+                        Artisan Breads
+                    </button>
+
+                    <button class="filter-btn"
+                        data-category="coffee">
+                        Coffee
+                    </button>
+
+                    <button class="filter-btn"
+                        data-category="breakfast">
+                        Breakfast
+                    </button>
+
+                    <button class="filter-btn"
+                        data-category="desserts">
+                        Desserts
+                    </button>
+
+                </div>
+
+
+                 
+
+                <div class="results-information">
+
+                    <p id="productCount">
+                        Discover our delicious collection.
+                    </p>
+
+                    <button id="clearFilters">
+                        Clear filters
+                    </button>
+
+                </div>
+
+
+                 
+
+                <div class="menu-product-grid"
+                    id="menuProductGrid">
+
+                     
+
+                </div>
+
+            </section>
+
+
+             
+
+            <section class="menu-promotion">
+
+                <img
+                    src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1500&q=85"
+                    alt="Beautiful coffee and café atmosphere"
+                >
+
+                <div class="menu-promotion-overlay"></div>
+
+                <div class="menu-promotion-content">
+
+                    <span>A MOMENT JUST FOR YOU</span>
+
+                    <h2>
+                        Make Every Day<br>
+                        A Little Sweeter.
+                    </h2>
+
+                    <a href="#menuProductGrid">
+                        Explore Our Treats →
+                    </a>
+
+                </div>
+
+            </section>
+
+        </main>
+
+
+         
+
+        <aside class="menu-cart" id="shoppingCart">
+
+            <div class="cart-title">
+
+                <h2>
+                    🛒 Your Cart
+                </h2>
+
+                <button id="closeMenuCart"
+                    class="close-cart"
+                    aria-label="Close cart">
+                    ×
+                </button>
+
+            </div>
+
+            <div class="cart-list" id="menuCartList">
+
+                <div class="empty-cart">
+                    Your cart is empty.
+                </div>
+
+            </div>
+
+            <div class="cart-bottom">
+
+                <div class="cart-subtotal">
+
+                    <span>Subtotal</span>
+
+                    <strong id="menuSubtotal">
+                        0 birr ETB
+                    </strong>
+
+                </div>
+
+                <a href="checkout.html"
+                    class="checkout-button">
+                    Checkout →
+                </a>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+
+     
+
+    <footer class="bloom-footer">
+
+        <div class="footer-gold-line"></div>
+
+        <div class="footer-main">
+
+            <div class="footer-brand-block">
+
+                <div class="footer-logo">
+                    <img src="image/log.jpg"
+                        alt="Bloom Café">
+                </div>
+
+                <h2>
+                    Good Things.<br>
+                    Freshly Baked.
+                </h2>
+
+                <p>
+                    A little corner of happiness,
+                    where artisan pastries, beautiful
+                    coffee and warm moments bloom together.
+                </p>
+
+                <div class="footer-socials">
+                    <a href="#">ig</a>
+                    <a href="#">f</a>
+                    <a href="#">tk</a>
+                </div>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <span class="footer-small-title">
+                    DISCOVER
+                </span>
+
+                <h3>Explore Bloom</h3>
+
+                <a href="index.html">Home</a>
+                <a href="menu.html">Our Menu</a>
+                <a href="#">Our Story</a>
+                <a href="#">Locations</a>
+                <a href="#">Catering</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <span class="footer-small-title">
+                    WE ARE HERE
+                </span>
+
+                <h3>Customer Care</h3>
+
+                <a href="#">Contact Us</a>
+                <a href="login.html">My Account</a>
+                <a href="my-orders.html">My Orders</a>
+                <a href="#">Delivery Information</a>
+
+            </div>
+
+
+            <div class="footer-column footer-hours">
+
+                <span class="footer-small-title">
+                    COME SAY HELLO
+                </span>
+
+                <h3>Opening Hours</h3>
+
+                <div class="hours-row">
+                    <span>Monday – Friday</span>
+                    <strong>8 AM – 8 PM</strong>
+                </div>
+
+                <div class="hours-row">
+                    <span>Saturday</span>
+                    <strong>9 AM – 9 PM</strong>
+                </div>
+
+                <div class="hours-row">
+                    <span>Sunday</span>
+                    <strong>9 AM – 6 PM</strong>
+                </div>
+
+                <p class="hours-note">
+                    Freshly baked, every single day.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-newsletter">
+
+            <div class="newsletter-content">
+
+                <span class="footer-small-title">
+                    A LITTLE SOMETHING SPECIAL
+                </span>
+
+                <h2>Stay in Bloom.</h2>
+
+                <p>
+                    Sweet updates, seasonal treats
+                    and little moments of inspiration.
+                </p>
+
+            </div>
+
+            <form class="newsletter-form">
+
+                <input type="email"
+                    placeholder="Enter your email address"
+                    required>
+
+                <button type="submit">
+                    Subscribe →
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                © <span id="year"></span> Bloom Café.
+                All rights reserved.
+            </p>
+
+            <div class="footer-legal">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms & Conditions</a>
+            </div>
+
+            <a href="#" class="back-to-top">
+                Back to top ↑
+            </a>
+
+        </div>
+
+    </footer>
+
+
+     
+
+    <script src="../js/products.js" defer></script>
+    <script src="../js/menu.js" defer></script>
+
+</body>
+</html>

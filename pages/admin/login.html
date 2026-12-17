@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | Bloom Café</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="../../css/admin-login.css">
+</head>
+
+<body>
+
+    <main class="login-page">
+
+        <section class="login-visual">
+
+            <a href="../index.html" class="brand">
+                <img src="../image/log.jpg" alt="Bloom Café Logo">
+                <span>Bloom <strong>CAFÉ</strong></span>
+            </a>
+
+            <div class="visual-content">
+                <span class="eyebrow">BLOOM CAFÉ MANAGEMENT</span>
+
+                <h1>Welcome to your <em>workspace.</em></h1>
+
+                <p>
+                    Manage orders, organize your menu, and keep
+                    your café running smoothly from one place.
+                </p>
+
+                <div class="visual-decoration">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+
+            <p class="visual-footer">
+                Good food. Warm moments. Beautiful experiences.
+            </p>
+
+        </section>
+
+
+        <section class="login-section">
+
+            <div class="login-container">
+
+                <a href="../index.html" class="back-link">
+                    <span>←</span> Back to website
+                </a>
+
+                <div class="mobile-brand">
+                    <img src="../image/log.jpg" alt="Bloom Café Logo">
+                    <span>Bloom <strong>CAFÉ</strong></span>
+                </div>
+
+                <div class="login-heading">
+                    <span class="section-label">ADMINISTRATION</span>
+                    <h2>Sign in</h2>
+                    <p>Enter your administrator credentials to continue.</p>
+                </div>
+
+                <form id="adminLoginForm">
+
+                    <div class="form-group">
+                        <label for="email">Email address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your admin email"
+                            autocomplete="username"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <div class="password-label">
+                            <label for="password">Password</label>
+                        </div>
+
+                        <div class="password-wrapper">
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                id="togglePassword"
+                                class="toggle-password"
+                                aria-label="Show password"
+                            >
+                                Show
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="loginMessage" class="login-message" role="alert" hidden></div>
+
+                    <button type="submit" class="login-button" id="loginButton">
+                        <span>Sign In to Dashboard</span>
+                        <span class="button-arrow">→</span>
+                    </button>
+
+                </form>
+
+                <div class="security-note">
+                    <span class="security-icon">✦</span>
+                    <p>
+                        Authorized staff only.
+                        Your administrator account is private and protected.
+                    </p>
+                </div>
+
+                <p class="login-bottom">
+                    © 2026 Bloom Café. All rights reserved.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="../../js/admin-login.js"></script>
+
+</body>
+</html>

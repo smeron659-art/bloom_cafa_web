@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment | Bloom Café</title>
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/payment.css">
+</head>
+<body>
+
+     
+    <header class="payment-header">
+        <div class="payment-header-inner">
+            <a href="index.html" class="brand">
+                <img src="image/log.jpg" alt="Bloom Café">
+            </a>
+
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="menu.html">Menu</a>
+                <a href="about.html">About Us</a>
+                <a href="locations.html">Locations</a>
+                <a href="catering.html">Catering</a>
+            </nav>
+
+            <a href="cart.html" class="back-link">Back to Cart</a>
+        </div>
+    </header>
+
+     
+    <main class="payment-main">
+
+        <div class="payment-intro">
+            <p class="eyebrow">ALMOST THERE</p>
+            <h1>Complete Your Payment</h1>
+            <p>Choose your preferred payment method to complete your Bloom Café order.</p>
+        </div>
+
+         
+        <div class="checkout-progress">
+            <div class="progress-step completed">
+                <span>✓</span>
+                <small>Cart</small>
+            </div>
+
+            <div class="progress-line completed-line"></div>
+
+            <div class="progress-step completed">
+                <span>✓</span>
+                <small>Checkout</small>
+            </div>
+
+            <div class="progress-line active-line"></div>
+
+            <div class="progress-step active">
+                <span>3</span>
+                <small>Payment</small>
+            </div>
+
+            <div class="progress-line"></div>
+
+            <div class="progress-step">
+                <span>4</span>
+                <small>Confirmation</small>
+            </div>
+        </div>
+
+        <section class="payment-layout">
+
+             
+            <div class="payment-methods-card">
+                <div class="section-heading">
+                    <p class="eyebrow">PAYMENT OPTIONS</p>
+                    <h2>Select Payment Method</h2>
+                    <p>Choose how you would like to pay for your order.</p>
+                </div>
+
+                <form id="paymentForm">
+
+                    <label class="payment-option selected" for="cashPayment">
+                        <input
+                            type="radio"
+                            id="cashPayment"
+                            name="paymentMethod"
+                            value="cash"
+                            checked
+                        >
+
+                        <span class="method-icon cash-icon">ETB</span>
+
+                        <span class="method-info">
+                            <strong>Cash on Delivery / Pickup</strong>
+                            <small>Pay with cash when you receive your order.</small>
+                        </span>
+
+                        <span class="method-check">✓</span>
+                    </label>
+
+                    <label class="payment-option" for="telebirrPayment">
+                        <input
+                            type="radio"
+                            id="telebirrPayment"
+                            name="paymentMethod"
+                            value="telebirr"
+                        >
+
+                        <span class="method-icon telebirr-icon">T</span>
+
+                        <span class="method-info">
+                            <strong>Telebirr</strong>
+                            <small>Pay using your Telebirr account.</small>
+                        </span>
+
+                        <span class="method-check">✓</span>
+                    </label>
+
+                    <label class="payment-option" for="bankPayment">
+                        <input
+                            type="radio"
+                            id="bankPayment"
+                            name="paymentMethod"
+                            value="bank"
+                        >
+
+                        <span class="method-icon bank-icon">▤</span>
+
+                        <span class="method-info">
+                            <strong>Bank Payment</strong>
+                            <small>Pay through a supported bank payment service.</small>
+                        </span>
+
+                        <span class="method-check">✓</span>
+                    </label>
+
+                     
+                    <div class="payment-information" id="paymentInformation">
+                        <div class="information-icon">i</div>
+                        <div>
+                            <strong>Cash payment</strong>
+                            <p>You can pay when your order is delivered or when you collect it.</p>
+                        </div>
+                    </div>
+
+                    <p class="payment-notice" id="paymentNotice" aria-live="polite">
+                        Your order will be saved as a cash-payment order.
+                    </p>
+
+                    <button type="submit" class="pay-button" id="payButton">
+                        Confirm Cash Order
+                        <span>→</span>
+                    </button>
+
+                    <a href="checkout.html" class="return-link">
+                        ← Return to Checkout
+                    </a>
+
+                </form>
+            </div>
+
+             
+            <aside class="payment-summary">
+                <div class="summary-heading">
+                    <p class="eyebrow">YOUR ORDER</p>
+                    <h2>Order Summary</h2>
+                </div>
+
+                <div id="paymentItems" class="payment-items">
+                    <p class="loading-text">Loading your order...</p>
+                </div>
+
+                <div class="summary-calculations">
+                    <div>
+                        <span>Subtotal</span>
+                        <strong id="paymentSubtotal">0.00 ETB</strong>
+                    </div>
+
+                    <div>
+                        <span>Delivery</span>
+                        <strong id="paymentDelivery">0.00 ETB</strong>
+                    </div>
+
+                    <div>
+                        <span>Tax</span>
+                        <strong id="paymentTax">0.00 ETB</strong>
+                    </div>
+
+                    <div class="summary-total">
+                        <span>Total</span>
+                        <strong id="paymentTotal">0.00 ETB</strong>
+                    </div>
+                </div>
+
+                <div class="secure-message">
+                    <span>✦</span>
+                    <p>Your order details are handled by this website demo. Online payment security requires a connected payment provider.</p>
+                </div>
+            </aside>
+
+        </section>
+
+        <div class="payment-help">
+            <p>Need help with your order?</p>
+            <span>Please contact Bloom Café customer support.</span>
+        </div>
+
+    </main>
+
+     
+    <footer class="payment-footer">
+        <div class="payment-footer-inner">
+            <div>
+                <h2>bloom <span>CAFE</span></h2>
+                <p>Fresh flavors. Beautiful moments.</p>
+            </div>
+
+            <div class="payment-footer-links">
+                <a href="index.html">Home</a>
+                <a href="menu.html">Menu</a>
+                <a href="about.html">About Us</a>
+                <a href="locations.html">Locations</a>
+            </div>
+        </div>
+
+        <div class="payment-footer-bottom">
+            <p>© <span id="paymentYear"></span> Bloom Café. All rights reserved.</p>
+            <p>Made with care, served with love.</p>
+        </div>
+    </footer>
+
+    <script src="../js/products.js"></script>
+    <script src="../js/payment.js"></script>
+
+</body>
+</html>

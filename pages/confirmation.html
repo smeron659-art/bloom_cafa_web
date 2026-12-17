@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmation | Bloom Café</title>
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/confirmation.css">
+</head>
+<body>
+
+     
+    <header class="confirmation-header">
+        <div class="header-container">
+            <a href="index.html" class="brand">
+                <img src="image/log.jpg" alt="Bloom Café Logo">
+            </a>
+
+            <nav>
+                <a href="index.html">Home</a>
+                <a href="menu.html">Menu</a>
+                <a href="about.html">About Us</a>
+                <a href="locations.html">Locations</a>
+                <a href="catering.html">Catering</a>
+            </nav>
+
+            <a href="menu.html" class="header-button">Continue Shopping</a>
+        </div>
+    </header>
+
+     
+    <main class="confirmation-main">
+
+        <section class="success-section">
+            <div class="success-icon">✓</div>
+
+            <p class="eyebrow">THANK YOU FOR CHOOSING BLOOM</p>
+
+            <h1 id="successTitle">Your Order Has Been Placed!</h1>
+
+            <p class="success-description" id="successMessage">
+                Thank you for your order. Your delicious moments are being prepared.
+            </p>
+
+            <div class="order-number">
+                <span>ORDER NUMBER</span>
+                <strong id="orderNumber">Loading...</strong>
+            </div>
+        </section>
+
+        <section class="confirmation-content" id="confirmationContent">
+
+            <div class="order-details-card">
+                <div class="card-heading">
+                    <div>
+                        <p class="eyebrow">ORDER SUMMARY</p>
+                        <h2>Your Order Details</h2>
+                    </div>
+                    <span class="status-badge" id="orderStatus">Pending</span>
+                </div>
+
+                <div class="detail-grid">
+                    <div>
+                        <span>Customer</span>
+                        <strong id="customerName">-</strong>
+                    </div>
+
+                    <div>
+                        <span>Email Address</span>
+                        <strong id="customerEmail">-</strong>
+                    </div>
+
+                    <div>
+                        <span>Phone Number</span>
+                        <strong id="customerPhone">-</strong>
+                    </div>
+
+                    <div>
+                        <span>Order Date</span>
+                        <strong id="orderDate">-</strong>
+                    </div>
+
+                    <div>
+                        <span>Order Type</span>
+                        <strong id="fulfillmentType">-</strong>
+                    </div>
+
+                    <div>
+                        <span>Payment Method</span>
+                        <strong id="paymentMethod">-</strong>
+                    </div>
+                </div>
+
+                <div class="delivery-details" id="deliveryDetails">
+                    <h3>Delivery Address</h3>
+                    <p id="deliveryAddress">-</p>
+                    <p id="deliveryInstructions"></p>
+                </div>
+
+                <div class="items-section">
+                    <h3>Items Ordered</h3>
+                    <div id="orderedItems"></div>
+                </div>
+
+                <div class="price-summary">
+                    <div>
+                        <span>Subtotal</span>
+                        <strong id="subtotal">0.00 ETB</strong>
+                    </div>
+
+                    <div>
+                        <span>Delivery</span>
+                        <strong id="deliveryFee">0.00 ETB</strong>
+                    </div>
+
+                    <div>
+                        <span>Tax</span>
+                        <strong id="taxAmount">0.00 ETB</strong>
+                    </div>
+
+                    <div class="grand-total">
+                        <span>Total Amount</span>
+                        <strong id="totalAmount">0.00 ETB</strong>
+                    </div>
+                </div>
+            </div>
+
+            <aside class="next-steps-card">
+                <div class="next-icon">✦</div>
+                <h2>What's Next?</h2>
+                <p>
+                    Your order has been saved in this website demo.
+                    The café has not received a real order notification.
+                </p>
+
+                <div class="step">
+                    <span>01</span>
+                    <div>
+                        <strong>Order Received</strong>
+                        <p>Your order details are saved in this browser.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span>02</span>
+                    <div>
+                        <strong>Order Preparation</strong>
+                        <p>In a live system, the café would prepare your order.</p>
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span>03</span>
+                    <div>
+                        <strong>Enjoy Your Order</strong>
+                        <p>Get ready to enjoy your Bloom Café favorites.</p>
+                    </div>
+                </div>
+
+                <a href="menu.html" class="primary-button">Explore Our Menu</a>
+                <a href="index.html" class="secondary-button">Back to Home</a>
+            </aside>
+
+        </section>
+
+        <section class="empty-confirmation" id="emptyConfirmation" hidden>
+            <div class="empty-icon">!</div>
+            <h2>No Recent Order Found</h2>
+            <p>
+                We couldn't find a recent order in this browser.
+                Please visit the menu to start a new order.
+            </p>
+            <a href="menu.html" class="primary-button">Browse Menu</a>
+        </section>
+
+    </main>
+
+     
+    <footer class="confirmation-footer">
+        <div class="footer-content">
+            <div>
+                <h2>bloom <span>CAFE</span></h2>
+                <p>Fresh flavors. Beautiful moments.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="menu.html">Menu</a>
+                <a href="about.html">About Us</a>
+                <a href="locations.html">Locations</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© <span id="footerYear"></span> Bloom Café. All rights reserved.</p>
+            <p>Made with care, served with love.</p>
+        </div>
+    </footer>
+
+    <script src="../js/confirmation.js"></script>
+</body>
+</html>
