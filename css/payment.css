@@ -1,24 +1,12 @@
 
-:root {
-    --teal: #28494D;
-    --teal-light: #416B70;
-    --cream: #F7F4EC;
-    --gold: #C99A43;
-    --gold-light: #D9B66D;
-    --dark: #292B29;
-    --gray: #77766F;
-    --white: #FFFFFF;
-    --border: #E5DFD2;
-}
-
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    background: var(--cream);
-    color: var(--dark);
+    background: #F7F4EC;
+    color: #292B29;
     font-family: "DM Sans", Arial, sans-serif;
 }
 
@@ -29,7 +17,7 @@ a {
 
  
 .payment-header {
-    background: var(--teal);
+    background: #28494D;
     padding: 17px 6%;
 }
 
@@ -57,17 +45,17 @@ a {
 }
 
 .payment-header nav a {
-    color: var(--white);
+    color: #FFFFFF;
     font-size: 14px;
     transition: color .3s ease;
 }
 
 .payment-header nav a:hover {
-    color: var(--gold-light);
+    color: #D9B66D;
 }
 
 .back-link {
-    color: var(--gold-light);
+    color: #D9B66D;
     font-size: 13px;
     font-weight: 700;
 }
@@ -85,7 +73,7 @@ a {
 }
 
 .eyebrow {
-    color: var(--gold);
+    color: #C99A43;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 2px;
@@ -93,7 +81,7 @@ a {
 }
 
 .payment-intro h1 {
-    color: var(--teal);
+    color: #28494D;
     font-family: "Playfair Display", Georgia, serif;
     font-size: clamp(32px, 5vw, 45px);
     font-weight: 500;
@@ -101,7 +89,7 @@ a {
 }
 
 .payment-intro > p:last-child {
-    color: var(--gray);
+    color: #77766F;
     font-size: 14px;
     line-height: 1.7;
 }
@@ -120,7 +108,7 @@ a {
     align-items: center;
     gap: 8px;
     min-width: 65px;
-    color: var(--gray);
+    color: #77766F;
 }
 
 .progress-step span {
@@ -128,9 +116,9 @@ a {
     height: 32px;
     display: grid;
     place-items: center;
-    border: 1px solid var(--border);
+    border: 1px solid #E5DFD2;
     border-radius: 50%;
-    background: var(--white);
+    background: #FFFFFF;
     font-size: 12px;
     font-weight: 700;
 }
@@ -141,26 +129,26 @@ a {
 
 .progress-step.completed span,
 .progress-step.active span {
-    background: var(--teal);
-    border-color: var(--teal);
-    color: var(--white);
+    background: #28494D;
+    border-color: #28494D;
+    color: #FFFFFF;
 }
 
 .progress-step.active small {
-    color: var(--teal);
+    color: #28494D;
     font-weight: 800;
 }
 
 .progress-line {
     height: 1px;
-    background: var(--border);
+    background: #E5DFD2;
     flex: 1;
     margin: 0 7px 21px;
 }
 
 .progress-line.completed-line,
 .progress-line.active-line {
-    background: var(--gold);
+    background: #C99A43;
 }
 
  
@@ -173,8 +161,8 @@ a {
 
 .payment-methods-card,
 .payment-summary {
-    background: var(--white);
-    border: 1px solid var(--border);
+    background: #FFFFFF;
+    border: 1px solid #E5DFD2;
     border-radius: 5px;
     padding: 32px;
 }
@@ -185,7 +173,7 @@ a {
 
 .section-heading h2,
 .summary-heading h2 {
-    color: var(--teal);
+    color: #28494D;
     font-family: "Playfair Display", Georgia, serif;
     font-size: 26px;
     font-weight: 500;
@@ -193,7 +181,7 @@ a {
 }
 
 .section-heading > p:last-child {
-    color: var(--gray);
+    color: #77766F;
     font-size: 13px;
     margin: 0;
 }
@@ -205,23 +193,23 @@ a {
     gap: 15px;
     padding: 19px 16px;
     margin-bottom: 13px;
-    border: 1px solid var(--border);
+    border: 1px solid #E5DFD2;
     border-radius: 4px;
     cursor: pointer;
     transition: .25s ease;
 }
 
 .payment-option:hover {
-    border-color: var(--teal-light);
+    border-color: #416B70;
 }
 
 .payment-option.selected {
-    border: 1.5px solid var(--teal);
+    border: 1.5px solid #28494D;
     background: #F6F8F6;
 }
 
 .payment-option input {
-    accent-color: var(--teal);
+    accent-color: #28494D;
     width: 17px;
     height: 17px;
     flex-shrink: 0;
@@ -252,7 +240,7 @@ a {
 
 .bank-icon {
     background: #E8EFEB;
-    color: var(--teal);
+    color: #28494D;
     font-size: 23px;
 }
 
@@ -265,12 +253,12 @@ a {
 }
 
 .method-info strong {
-    color: var(--dark);
+    color: #292B29;
     font-size: 14px;
 }
 
 .method-info small {
-    color: var(--gray);
+    color: #77766F;
     font-size: 12px;
     line-height: 1.5;
 }
@@ -280,16 +268,16 @@ a {
     height: 22px;
     display: grid;
     place-items: center;
-    border: 1px solid var(--border);
+    border: 1px solid #E5DFD2;
     border-radius: 50%;
     color: transparent;
     font-size: 12px;
 }
 
 .payment-option.selected .method-check {
-    color: var(--white);
-    background: var(--teal);
-    border-color: var(--teal);
+    color: #FFFFFF;
+    background: #28494D;
+    border-color: #28494D;
 }
 
  
@@ -299,7 +287,7 @@ a {
     padding: 17px;
     margin-top: 24px;
     background: #F7F4EC;
-    border-left: 3px solid var(--gold);
+    border-left: 3px solid #C99A43;
 }
 
 .information-icon {
@@ -308,7 +296,7 @@ a {
     height: 22px;
     display: grid;
     place-items: center;
-    border: 1px solid var(--gold);
+    border: 1px solid #C99A43;
     border-radius: 50%;
     color: #9B742F;
     font-size: 12px;
@@ -316,19 +304,19 @@ a {
 }
 
 .payment-information strong {
-    color: var(--teal);
+    color: #28494D;
     font-size: 13px;
 }
 
 .payment-information p {
-    color: var(--gray);
+    color: #77766F;
     font-size: 12px;
     line-height: 1.7;
     margin: 5px 0 0;
 }
 
 .payment-notice {
-    color: var(--gray);
+    color: #77766F;
     font-size: 12px;
     line-height: 1.6;
     margin: 17px 0;
@@ -344,8 +332,8 @@ a {
     padding: 16px;
     border: none;
     border-radius: 3px;
-    background: var(--teal);
-    color: var(--white);
+    background: #28494D;
+    color: #FFFFFF;
     font-size: 14px;
     font-weight: 700;
     cursor: pointer;
@@ -353,18 +341,18 @@ a {
 }
 
 .pay-button:hover {
-    background: var(--teal-light);
+    background: #416B70;
 }
 
 .pay-button span {
-    color: var(--gold-light);
+    color: #D9B66D;
     font-size: 19px;
 }
 
 .return-link {
     display: block;
     text-align: center;
-    color: var(--teal);
+    color: #28494D;
     font-size: 13px;
     margin-top: 21px;
 }
@@ -372,12 +360,12 @@ a {
  
 .summary-heading {
     padding-bottom: 20px;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid #E5DFD2;
 }
 
 .payment-items {
     padding: 15px 0;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid #E5DFD2;
 }
 
 .payment-item {
@@ -393,27 +381,27 @@ a {
 
 .payment-item-info strong {
     display: block;
-    color: var(--dark);
+    color: #292B29;
     font-size: 13px;
     overflow-wrap: anywhere;
 }
 
 .payment-item-info span {
     display: block;
-    color: var(--gray);
+    color: #77766F;
     font-size: 11px;
     margin-top: 5px;
 }
 
 .payment-item-price {
-    color: var(--teal);
+    color: #28494D;
     font-size: 13px;
     font-weight: 700;
     white-space: nowrap;
 }
 
 .loading-text {
-    color: var(--gray);
+    color: #77766F;
     font-size: 13px;
 }
 
@@ -426,26 +414,26 @@ a {
     justify-content: space-between;
     gap: 12px;
     margin: 14px 0;
-    color: var(--gray);
+    color: #77766F;
     font-size: 13px;
 }
 
 .summary-calculations strong {
-    color: var(--dark);
+    color: #292B29;
     white-space: nowrap;
 }
 
 .summary-calculations .summary-total {
-    border-top: 1px solid var(--border);
+    border-top: 1px solid #E5DFD2;
     padding-top: 19px;
     margin-top: 20px;
-    color: var(--teal);
+    color: #28494D;
     font-size: 16px;
     font-weight: 700;
 }
 
 .summary-total strong {
-    color: var(--teal);
+    color: #28494D;
     font-size: 20px;
 }
 
@@ -458,11 +446,11 @@ a {
 }
 
 .secure-message span {
-    color: var(--gold);
+    color: #C99A43;
 }
 
 .secure-message p {
-    color: var(--gray);
+    color: #77766F;
     font-size: 11px;
     line-height: 1.7;
     margin: 0;
@@ -475,21 +463,21 @@ a {
 }
 
 .payment-help p {
-    color: var(--teal);
+    color: #28494D;
     font-size: 13px;
     font-weight: 700;
     margin-bottom: 6px;
 }
 
 .payment-help span {
-    color: var(--gray);
+    color: #77766F;
     font-size: 12px;
 }
 
  
 .payment-footer {
-    background: var(--teal);
-    color: var(--white);
+    background: #28494D;
+    color: #FFFFFF;
     padding: 42px 7% 20px;
 }
 
@@ -514,7 +502,7 @@ a {
 }
 
 .payment-footer-inner h2 span {
-    color: var(--gold-light);
+    color: #D9B66D;
     font-size: 16px;
 }
 
@@ -535,7 +523,7 @@ a {
 }
 
 .payment-footer-links a:hover {
-    color: var(--gold-light);
+    color: #D9B66D;
 }
 
 .payment-footer-bottom {

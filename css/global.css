@@ -1,33 +1,4 @@
 
-
-:root {
-
-    --teal: #29494F;
-    --teal-main: #315769;
-    --teal-light: #486E77;
-
-    --ivory: #F7F4EC;
-    --cream: #FFFCF5;
-
-    --gold: #C99A43;
-    --gold-light: #D7B46F;
-    --gold-dark: #AD8038;
-
-    --charcoal: #292B29;
-    --muted: #77766F;
-
-    --border: #E4DCCD;
-
-
-    --heading-font: "Playfair Display", Georgia, serif;
-    --body-font: "DM Sans", Arial, sans-serif;
-
-
-    --card-shadow: 0 2px 8px rgba(39, 35, 25, 0.06);
-    --transition: 0.25s ease;
-}
-
-
 * {
     margin: 0;
     padding: 0;
@@ -39,9 +10,9 @@ html {
 }
 
 body {
-    background: var(--ivory);
-    color: var(--charcoal);
-    font-family: var(--body-font);
+    background: #F7F4EC;
+    color: #292B29;
+    font-family: "DM Sans", Arial, sans-serif;
     font-size: 14px;
     line-height: 1.5;
     overflow-x: hidden;
@@ -86,20 +57,20 @@ img {
 h1,
 h2,
 h3 {
-    font-family: var(--heading-font);
+    font-family: "Playfair Display", Georgia, serif;
 }
 
 button:focus-visible,
 a:focus-visible,
 input:focus-visible {
-    outline: 2px solid var(--gold);
+    outline: 2px solid #C99A43;
     outline-offset: 3px;
 }
 
 
 .footer {
-    background: var(--teal);
-    color: var(--ivory);
+    background: #29494F;
+    color: #F7F4EC;
     padding: 35px 5%;
 }
 
@@ -121,12 +92,12 @@ input:focus-visible {
 }
 
 .footer-links a {
-    color: var(--ivory);
+    color: #F7F4EC;
     font-size: 13px;
 }
 
 .footer-links a:hover {
-    color: var(--gold-light);
+    color: #D7B46F;
 }
 
 .copyright {
@@ -189,7 +160,7 @@ input:focus-visible {
 }
 
 .footer-brand-block h2 {
-    font-family: var(--heading-font);
+    font-family: "Playfair Display", Georgia, serif;
     font-size: 28px;
     font-weight: 500;
     line-height: 1.35;
@@ -245,7 +216,7 @@ input:focus-visible {
 }
 
 .footer-column h3 {
-    font-family: var(--heading-font);
+    font-family: "Playfair Display", Georgia, serif;
     font-size: 23px;
     font-weight: 500;
     margin-bottom: 22px;
@@ -296,7 +267,7 @@ input:focus-visible {
 
 .hours-note {
     margin-top: 17px;
-    font-family: var(--heading-font);
+    font-family: "Playfair Display", Georgia, serif;
     font-style: italic;
     color: #D7B46F;
     font-size: 14px;
@@ -323,7 +294,7 @@ input:focus-visible {
 }
 
 .newsletter-content h2 {
-    font-family: var(--heading-font);
+    font-family: "Playfair Display", Georgia, serif;
     font-size: 35px;
     font-weight: 500;
     color: #FFF9ED;

@@ -1,23 +1,4 @@
 
- 
-
-:root {
-    --bloom-teal: #28494D;
-    --bloom-teal-light: #416B70;
-    --bloom-cream: #F7F4EC;
-    --bloom-gold: #C99A43;
-    --bloom-gold-light: #D9B66D;
-    --bloom-dark: #292B29;
-    --bloom-gray: #77766F;
-    --bloom-white: #FFFFFF;
-    --bloom-border: #E5DFD2;
-
-    --bloom-heading: "Playfair Display", Georgia, serif;
-    --bloom-body: "DM Sans", Arial, sans-serif;
-}
-
-
- 
 
 * {
     box-sizing: border-box;
@@ -30,9 +11,9 @@ html {
 body {
     margin: 0;
     padding: 0;
-    background: var(--bloom-cream);
-    color: var(--bloom-dark);
-    font-family: var(--bloom-body);
+    background: #F7F4EC;
+    color: #292B29;
+    font-family: "DM Sans", Arial, sans-serif;
     overflow-x: hidden;
 }
 
@@ -58,7 +39,7 @@ img {
     justify-content: space-between;
     gap: 25px;
 
-    background: var(--bloom-teal);
+    background: #28494D;
     border-bottom: 1px solid rgba(201,154,67,.45);
 
     position: relative;
@@ -88,8 +69,8 @@ img {
     position: relative;
     padding: 12px 0;
 
-    color: var(--bloom-cream);
-    font-family: var(--bloom-heading);
+    color: #F7F4EC;
+    font-family: "Playfair Display", Georgia, serif;
     font-size: 17px;
     font-weight: 500;
 
@@ -105,13 +86,13 @@ img {
     width: 0;
     height: 2px;
 
-    background: var(--bloom-gold);
+    background: #C99A43;
     transition: width .3s ease;
 }
 
 .about-nav a:hover,
 .about-nav a.active {
-    color: var(--bloom-gold-light);
+    color: #D9B66D;
 }
 
 .about-nav a:hover::after,
@@ -127,25 +108,25 @@ img {
 }
 
 .header-actions a {
-    color: var(--bloom-cream);
+    color: #F7F4EC;
     font-size: 15px;
     font-weight: 500;
     transition: color .3s ease;
 }
 
 .header-actions .cart-link:hover {
-    color: var(--bloom-gold);
+    color: #C99A43;
 }
 
 .header-actions .signin-link {
     padding: 13px 23px;
-    color: var(--bloom-dark);
-    background: var(--bloom-gold);
+    color: #292B29;
+    background: #C99A43;
     border-radius: 4px;
 }
 
 .header-actions .signin-link:hover {
-    background: var(--bloom-gold-light);
+    background: #D9B66D;
 }
 
 
@@ -182,12 +163,12 @@ img {
     position: relative;
     z-index: 2;
     max-width: 680px;
-    color: var(--bloom-white);
+    color: #FFFFFF;
 }
 
 .eyebrow,
 .section-label {
-    color: var(--bloom-gold);
+    color: #C99A43;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 3px;
@@ -196,8 +177,8 @@ img {
 .about-hero h1 {
     margin: 22px 0;
 
-    color: var(--bloom-white);
-    font-family: var(--bloom-heading);
+    color: #FFFFFF;
+    font-family: "Playfair Display", Georgia, serif;
     font-size: clamp(45px, 5.5vw, 70px);
     font-weight: 500;
     line-height: 1.2;
@@ -207,7 +188,7 @@ img {
     max-width: 500px;
     margin-bottom: 32px;
 
-    color: var(--bloom-cream);
+    color: #F7F4EC;
     font-size: 16px;
     line-height: 1.9;
 }
@@ -223,7 +204,7 @@ img {
 
     padding: 14px 27px;
 
-    font-family: var(--bloom-body);
+    font-family: "DM Sans", Arial, sans-serif;
     font-size: 13px;
     font-weight: 600;
 
@@ -232,22 +213,22 @@ img {
 }
 
 .gold-button {
-    color: var(--bloom-dark);
-    background: var(--bloom-gold);
+    color: #292B29;
+    background: #C99A43;
 }
 
 .gold-button:hover {
-    background: var(--bloom-gold-light);
+    background: #D9B66D;
     transform: translateY(-3px);
 }
 
 .dark-button {
-    color: var(--bloom-cream);
-    background: var(--bloom-teal);
+    color: #F7F4EC;
+    background: #28494D;
 }
 
 .dark-button:hover {
-    background: var(--bloom-teal-light);
+    background: #416B70;
     transform: translateY(-3px);
 }
 
@@ -263,7 +244,7 @@ img {
     align-items: center;
     gap: 75px;
 
-    background: var(--bloom-cream);
+    background: #F7F4EC;
 }
 
 .intro-image {
@@ -286,8 +267,8 @@ img {
 .experience-content h2 {
     margin: 18px 0 22px;
 
-    color: var(--bloom-dark);
-    font-family: var(--bloom-heading);
+    color: #292B29;
+    font-family: "Playfair Display", Georgia, serif;
     font-size: clamp(36px, 4vw, 49px);
     font-weight: 500;
     line-height: 1.2;
@@ -297,7 +278,7 @@ img {
 .experience-content p {
     margin-bottom: 17px;
 
-    color: var(--bloom-gray);
+    color: #77766F;
     font-size: 14px;
     line-height: 2;
 }
@@ -308,7 +289,7 @@ img {
 .purpose-section {
     width: 100%;
     padding: 90px 8%;
-    background: var(--bloom-teal);
+    background: #28494D;
 }
 
 .purpose-heading {
@@ -320,8 +301,8 @@ img {
 .purpose-heading h2 {
     margin: 18px 0;
 
-    color: var(--bloom-cream);
-    font-family: var(--bloom-heading);
+    color: #F7F4EC;
+    font-family: "Playfair Display", Georgia, serif;
     font-size: 45px;
     font-weight: 500;
 }
@@ -344,9 +325,9 @@ img {
 
     text-align: center;
 
-    background: var(--bloom-cream);
-    border: 1px solid var(--bloom-border);
-    border-bottom: 4px solid var(--bloom-gold);
+    background: #F7F4EC;
+    border: 1px solid #E5DFD2;
+    border-bottom: 4px solid #C99A43;
     border-radius: 7px;
 
     transition: .3s ease;
@@ -359,21 +340,21 @@ img {
 
 .purpose-icon {
     margin-bottom: 18px;
-    color: var(--bloom-gold);
+    color: #C99A43;
     font-size: 38px;
 }
 
 .purpose-card h3 {
     margin: 12px 0;
 
-    color: var(--bloom-teal);
-    font-family: var(--bloom-heading);
+    color: #28494D;
+    font-family: "Playfair Display", Georgia, serif;
     font-size: 24px;
     font-weight: 500;
 }
 
 .purpose-card p {
-    color: var(--bloom-gray);
+    color: #77766F;
     font-size: 13px;
     line-height: 1.9;
 }
@@ -390,7 +371,7 @@ img {
     align-items: center;
     gap: 75px;
 
-    background: var(--bloom-cream);
+    background: #F7F4EC;
 }
 
 .experience-image {
@@ -415,15 +396,15 @@ img {
 .about-favorites {
     width: 100%;
     padding: 90px 8%;
-    background: var(--bloom-white);
+    background: #FFFFFF;
 }
 
 .about-favorites .purpose-heading h2 {
-    color: var(--bloom-dark);
+    color: #292B29;
 }
 
 .about-favorites .purpose-heading p {
-    color: var(--bloom-gray);
+    color: #77766F;
 }
 
 .favorites-grid {
@@ -436,8 +417,8 @@ img {
     overflow: hidden;
     text-align: center;
 
-    background: var(--bloom-cream);
-    border: 1px solid var(--bloom-border);
+    background: #F7F4EC;
+    border: 1px solid #E5DFD2;
     border-radius: 8px;
 
     transition: .3s ease;
@@ -457,8 +438,8 @@ img {
 .favorite-card h3 {
     margin: 20px 0 8px;
 
-    color: var(--bloom-teal);
-    font-family: var(--bloom-heading);
+    color: #28494D;
+    font-family: "Playfair Display", Georgia, serif;
     font-size: 23px;
     font-weight: 500;
 }
@@ -466,7 +447,7 @@ img {
 .favorite-card p {
     padding: 0 15px 20px;
 
-    color: var(--bloom-gray);
+    color: #77766F;
     font-size: 13px;
 }
 
@@ -478,14 +459,14 @@ img {
     padding: 85px 20px;
 
     text-align: center;
-    background: var(--bloom-teal);
+    background: #28494D;
 }
 
 .about-cta h2 {
     margin: 20px 0 12px;
 
-    color: var(--bloom-cream);
-    font-family: var(--bloom-heading);
+    color: #F7F4EC;
+    font-family: "Playfair Display", Georgia, serif;
     font-size: clamp(32px, 4vw, 46px);
     font-weight: 500;
 }
@@ -503,8 +484,8 @@ img {
     width: 100%;
     padding: 60px 8% 20px;
 
-    background: var(--bloom-teal);
-    color: var(--bloom-cream);
+    background: #28494D;
+    color: #F7F4EC;
 
     border-top: 1px solid rgba(201,154,67,.35);
 }
@@ -534,8 +515,8 @@ img {
 .footer-column h3 {
     margin: 10px 0 22px;
 
-    color: var(--bloom-gold);
-    font-family: var(--bloom-heading);
+    color: #C99A43;
+    font-family: "Playfair Display", Georgia, serif;
     font-size: 19px;
     font-weight: 500;
 }
@@ -544,13 +525,13 @@ img {
     display: block;
     margin-bottom: 13px;
 
-    color: var(--bloom-cream);
+    color: #F7F4EC;
     font-size: 13px;
     transition: color .3s ease;
 }
 
 .footer-column a:hover {
-    color: var(--bloom-gold);
+    color: #C99A43;
 }
 
 .footer-bottom {

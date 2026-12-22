@@ -1,24 +1,12 @@
 
-:root {
-    --teal: #28494D;
-    --teal-light: #416B70;
-    --cream: #F7F4EC;
-    --gold: #C99A43;
-    --gold-light: #D9B66D;
-    --dark: #292B29;
-    --gray: #77766F;
-    --white: #FFFFFF;
-    --border: #E5DFD2;
-}
-
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    background: var(--cream);
-    color: var(--dark);
+    background: #F7F4EC;
+    color: #292B29;
     font-family: "DM Sans", Arial, sans-serif;
 }
 
@@ -29,7 +17,7 @@ a {
 
  
 .confirmation-header {
-    background: var(--teal);
+    background: #28494D;
     padding: 17px 6%;
 }
 
@@ -57,18 +45,18 @@ a {
 }
 
 .confirmation-header nav a {
-    color: var(--white);
+    color: #FFFFFF;
     font-size: 14px;
     transition: color .3s ease;
 }
 
 .confirmation-header nav a:hover {
-    color: var(--gold-light);
+    color: #D9B66D;
 }
 
 .header-button {
-    background: var(--gold);
-    color: var(--teal);
+    background: #C99A43;
+    color: #28494D;
     padding: 12px 19px;
     font-size: 13px;
     font-weight: 700;
@@ -96,21 +84,21 @@ a {
     border-radius: 50%;
     display: grid;
     place-items: center;
-    background: var(--teal);
-    color: var(--gold-light);
+    background: #28494D;
+    color: #D9B66D;
     font-size: 39px;
     border: 5px solid #E7DDC7;
 }
 
 .eyebrow {
-    color: var(--gold);
+    color: #C99A43;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 2px;
 }
 
 .success-section h1 {
-    color: var(--teal);
+    color: #28494D;
     font-family: "Playfair Display", Georgia, serif;
     font-size: clamp(30px, 5vw, 46px);
     font-weight: 500;
@@ -118,7 +106,7 @@ a {
 }
 
 .success-description {
-    color: var(--gray);
+    color: #77766F;
     line-height: 1.8;
     font-size: 15px;
 }
@@ -129,20 +117,20 @@ a {
     gap: 7px;
     margin-top: 22px;
     padding: 16px 35px;
-    background: var(--white);
-    border: 1px solid var(--border);
+    background: #FFFFFF;
+    border: 1px solid #E5DFD2;
     border-radius: 4px;
 }
 
 .order-number span {
     font-size: 10px;
-    color: var(--gray);
+    color: #77766F;
     letter-spacing: 1.5px;
     font-weight: 700;
 }
 
 .order-number strong {
-    color: var(--teal);
+    color: #28494D;
     font-size: 19px;
     letter-spacing: 1px;
 }
@@ -157,8 +145,8 @@ a {
 
 .order-details-card,
 .next-steps-card {
-    background: var(--white);
-    border: 1px solid var(--border);
+    background: #FFFFFF;
+    border: 1px solid #E5DFD2;
     border-radius: 5px;
     padding: 32px;
 }
@@ -178,7 +166,7 @@ a {
 .card-heading h2,
 .next-steps-card h2 {
     font-family: "Playfair Display", Georgia, serif;
-    color: var(--teal);
+    color: #28494D;
     font-size: 27px;
     font-weight: 500;
     margin: 0;
@@ -199,7 +187,7 @@ a {
     grid-template-columns: 1fr 1fr;
     gap: 24px 20px;
     padding-bottom: 28px;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid #E5DFD2;
 }
 
 .detail-grid div {
@@ -210,31 +198,31 @@ a {
 }
 
 .detail-grid span {
-    color: var(--gray);
+    color: #77766F;
     font-size: 12px;
 }
 
 .detail-grid strong {
     font-size: 14px;
-    color: var(--dark);
+    color: #292B29;
     overflow-wrap: anywhere;
 }
 
  
 .delivery-details {
     padding: 24px 0;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid #E5DFD2;
 }
 
 .delivery-details h3,
 .items-section h3 {
-    color: var(--teal);
+    color: #28494D;
     font-size: 15px;
     margin: 0 0 15px;
 }
 
 .delivery-details p {
-    color: var(--gray);
+    color: #77766F;
     font-size: 13px;
     line-height: 1.7;
     margin: 5px 0;
@@ -243,7 +231,7 @@ a {
  
 .items-section {
     padding: 25px 0;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid #E5DFD2;
 }
 
 .ordered-item {
@@ -261,17 +249,17 @@ a {
 .item-name {
     font-size: 14px;
     font-weight: 700;
-    color: var(--dark);
+    color: #292B29;
 }
 
 .item-quantity {
-    color: var(--gray);
+    color: #77766F;
     font-size: 12px;
     margin-top: 5px;
 }
 
 .item-price {
-    color: var(--teal);
+    color: #28494D;
     font-size: 14px;
     font-weight: 700;
     white-space: nowrap;
@@ -287,25 +275,25 @@ a {
     justify-content: space-between;
     gap: 15px;
     margin: 13px 0;
-    color: var(--gray);
+    color: #77766F;
     font-size: 14px;
 }
 
 .price-summary strong {
-    color: var(--dark);
+    color: #292B29;
 }
 
 .price-summary .grand-total {
-    border-top: 1px solid var(--border);
+    border-top: 1px solid #E5DFD2;
     padding-top: 20px;
     margin-top: 20px;
-    color: var(--teal);
+    color: #28494D;
     font-size: 16px;
     font-weight: 700;
 }
 
 .grand-total strong {
-    color: var(--teal);
+    color: #28494D;
     font-size: 22px;
 }
 
@@ -320,7 +308,7 @@ a {
     display: grid;
     place-items: center;
     background: #F5EBD7;
-    color: var(--gold);
+    color: #C99A43;
     font-size: 23px;
     border-radius: 50%;
     margin-bottom: 18px;
@@ -329,7 +317,7 @@ a {
 .next-steps-card > p {
     font-size: 13px;
     line-height: 1.8;
-    color: var(--gray);
+    color: #77766F;
     margin: 12px 0 27px;
 }
 
@@ -345,8 +333,8 @@ a {
     height: 31px;
     display: grid;
     place-items: center;
-    background: var(--teal);
-    color: var(--gold-light);
+    background: #28494D;
+    color: #D9B66D;
     border-radius: 50%;
     font-size: 11px;
     font-weight: 700;
@@ -354,13 +342,13 @@ a {
 
 .step strong {
     display: block;
-    color: var(--teal);
+    color: #28494D;
     font-size: 13px;
     margin: 2px 0 5px;
 }
 
 .step p {
-    color: var(--gray);
+    color: #77766F;
     font-size: 12px;
     line-height: 1.6;
     margin: 0;
@@ -381,21 +369,21 @@ a {
 }
 
 .primary-button {
-    background: var(--teal);
-    color: var(--white);
+    background: #28494D;
+    color: #FFFFFF;
 }
 
 .primary-button:hover {
-    background: var(--teal-light);
+    background: #416B70;
 }
 
 .secondary-button {
-    border: 1px solid var(--teal);
-    color: var(--teal);
+    border: 1px solid #28494D;
+    color: #28494D;
 }
 
 .secondary-button:hover {
-    background: var(--cream);
+    background: #F7F4EC;
 }
 
  
@@ -403,8 +391,8 @@ a {
     max-width: 550px;
     margin: 0 auto;
     padding: 55px 30px;
-    background: var(--white);
-    border: 1px solid var(--border);
+    background: #FFFFFF;
+    border: 1px solid #E5DFD2;
     text-align: center;
 }
 
@@ -414,20 +402,20 @@ a {
     margin: 0 auto 20px;
     border-radius: 50%;
     background: #F5EBD7;
-    color: var(--gold);
+    color: #C99A43;
     display: grid;
     place-items: center;
     font-size: 25px;
 }
 
 .empty-confirmation h2 {
-    color: var(--teal);
+    color: #28494D;
     font-family: "Playfair Display", Georgia, serif;
     font-weight: 500;
 }
 
 .empty-confirmation p {
-    color: var(--gray);
+    color: #77766F;
     font-size: 14px;
     line-height: 1.8;
     margin-bottom: 25px;
@@ -435,8 +423,8 @@ a {
 
  
 .confirmation-footer {
-    background: var(--teal);
-    color: var(--white);
+    background: #28494D;
+    color: #FFFFFF;
     padding: 45px 7% 20px;
 }
 
@@ -457,7 +445,7 @@ a {
 }
 
 .footer-content h2 span {
-    color: var(--gold-light);
+    color: #D9B66D;
     font-size: 16px;
 }
 
@@ -478,7 +466,7 @@ a {
 }
 
 .footer-links a:hover {
-    color: var(--gold-light);
+    color: #D9B66D;
 }
 
 .footer-bottom {

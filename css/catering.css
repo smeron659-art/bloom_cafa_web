@@ -1,22 +1,4 @@
 
-
-:root {
-    --c-teal: #28494D;
-    --c-teal-light: #416B70;
-    --c-cream: #F7F4EC;
-    --c-gold: #C99A43;
-    --c-gold-light: #D9B66D;
-    --c-dark: #292B29;
-    --c-gray: #77766F;
-    --c-white: #FFFFFF;
-    --c-border: #E5DFD2;
-
-    --c-heading: "Playfair Display", Georgia, serif;
-    --c-body: "DM Sans", Arial, sans-serif;
-}
-
-
-
 * {
     box-sizing: border-box;
 }
@@ -31,9 +13,9 @@ body {
     padding: 0;
     overflow-x: hidden;
 
-    background: var(--c-cream);
-    color: var(--c-dark);
-    font-family: var(--c-body);
+    background: #F7F4EC;
+    color: #292B29;
+    font-family: "DM Sans", Arial, sans-serif;
 }
 
 a {
@@ -64,7 +46,7 @@ textarea {
     justify-content: space-between;
     gap: 25px;
 
-    background: var(--c-teal);
+    background: #28494D;
     border-bottom: 1px solid rgba(201,154,67,.35);
 }
 
@@ -88,8 +70,8 @@ textarea {
     position: relative;
     padding: 12px 0;
 
-    color: var(--c-cream);
-    font-family: var(--c-heading);
+    color: #F7F4EC;
+    font-family: "Playfair Display", Georgia, serif;
     font-size: 17px;
 
     transition: color .3s ease;
@@ -97,7 +79,7 @@ textarea {
 
 .catering-navigation a:hover,
 .catering-navigation a.active {
-    color: var(--c-gold-light);
+    color: #D9B66D;
 }
 
 .catering-navigation a.active::after {
@@ -109,7 +91,7 @@ textarea {
     width: 100%;
     height: 2px;
 
-    background: var(--c-gold);
+    background: #C99A43;
 }
 
 .catering-header-actions {
@@ -127,8 +109,8 @@ textarea {
     align-items: center;
     gap: 12px;
 
-    color: var(--c-dark);
-    background: var(--c-cream);
+    color: #292B29;
+    background: #F7F4EC;
     border-radius: 30px;
 
     font-size: 12px;
@@ -139,17 +121,17 @@ textarea {
 }
 
 .catering-search span {
-    color: var(--c-gray);
+    color: #77766F;
 }
 
 .catering-cart {
-    color: var(--c-cream);
+    color: #F7F4EC;
     font-size: 23px;
     transition: color .3s ease;
 }
 
 .catering-cart:hover {
-    color: var(--c-gold);
+    color: #C99A43;
 }
 
 .catering-divider {
@@ -159,15 +141,15 @@ textarea {
 }
 
 .catering-signin {
-    color: var(--c-cream);
-    font-family: var(--c-heading);
+    color: #F7F4EC;
+    font-family: "Playfair Display", Georgia, serif;
     font-size: 15px;
 }
 
 
 
 .catering-section-label {
-    color: var(--c-gold);
+    color: #C99A43;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 2.8px;
@@ -182,15 +164,15 @@ textarea {
 .catering-section-heading h2 {
     margin: 17px 0 12px;
 
-    color: var(--c-dark);
-    font-family: var(--c-heading);
+    color: #292B29;
+    font-family: "Playfair Display", Georgia, serif;
     font-size: clamp(34px, 4vw, 46px);
     font-weight: 500;
     line-height: 1.2;
 }
 
 .catering-section-heading p {
-    color: var(--c-gray);
+    color: #77766F;
     font-size: 14px;
     line-height: 1.9;
 }
@@ -231,11 +213,11 @@ textarea {
     position: relative;
     z-index: 2;
     max-width: 650px;
-    color: var(--c-white);
+    color: #FFFFFF;
 }
 
 .catering-eyebrow {
-    color: var(--c-gold-light);
+    color: #D9B66D;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 3px;
@@ -244,8 +226,8 @@ textarea {
 .catering-hero h1 {
     margin: 20px 0;
 
-    color: var(--c-white);
-    font-family: var(--c-heading);
+    color: #FFFFFF;
+    font-family: "Playfair Display", Georgia, serif;
     font-size: clamp(46px, 5.5vw, 72px);
     font-weight: 500;
     line-height: 1.13;
@@ -255,7 +237,7 @@ textarea {
     max-width: 490px;
     margin-bottom: 30px;
 
-    color: var(--c-cream);
+    color: #F7F4EC;
     font-size: 15px;
     line-height: 1.9;
 }
@@ -275,9 +257,9 @@ textarea {
 
     padding: 14px 24px;
 
-    color: var(--c-dark);
-    background: var(--c-gold);
-    border: 1px solid var(--c-gold);
+    color: #292B29;
+    background: #C99A43;
+    border: 1px solid #C99A43;
     border-radius: 30px;
 
     font-size: 13px;
@@ -287,8 +269,8 @@ textarea {
 }
 
 .catering-gold-button:hover {
-    background: var(--c-gold-light);
-    border-color: var(--c-gold-light);
+    background: #D9B66D;
+    border-color: #D9B66D;
     transform: translateY(-3px);
 }
 
@@ -299,7 +281,7 @@ textarea {
 
     padding: 14px 24px;
 
-    color: var(--c-cream);
+    color: #F7F4EC;
     background: transparent;
     border: 1px solid rgba(255,255,255,.7);
     border-radius: 30px;
@@ -311,8 +293,8 @@ textarea {
 }
 
 .catering-outline-button:hover {
-    color: var(--c-dark);
-    background: var(--c-cream);
+    color: #292B29;
+    background: #F7F4EC;
 }
 
 
@@ -325,7 +307,7 @@ textarea {
     align-items: center;
     gap: 75px;
 
-    background: var(--c-cream);
+    background: #F7F4EC;
 }
 
 .catering-intro-image {
@@ -349,8 +331,8 @@ textarea {
 .inquiry-intro h2 {
     margin: 20px 0;
 
-    color: var(--c-dark);
-    font-family: var(--c-heading);
+    color: #292B29;
+    font-family: "Playfair Display", Georgia, serif;
     font-size: clamp(36px, 4vw, 49px);
     font-weight: 500;
     line-height: 1.2;
@@ -360,7 +342,7 @@ textarea {
 .inquiry-intro > p {
     margin-bottom: 17px;
 
-    color: var(--c-gray);
+    color: #77766F;
     font-size: 14px;
     line-height: 2;
 }
@@ -373,8 +355,8 @@ textarea {
     margin-top: 15px;
     padding: 14px 23px;
 
-    color: var(--c-cream);
-    background: var(--c-teal);
+    color: #F7F4EC;
+    background: #28494D;
     border-radius: 30px;
 
     font-size: 13px;
@@ -383,7 +365,7 @@ textarea {
 }
 
 .catering-dark-button:hover {
-    background: var(--c-teal-light);
+    background: #416B70;
     transform: translateY(-3px);
 }
 
@@ -403,8 +385,8 @@ textarea {
 .occasion-card {
     overflow: hidden;
 
-    background: var(--c-white);
-    border: 1px solid var(--c-border);
+    background: #FFFFFF;
+    border: 1px solid #E5DFD2;
     border-radius: 8px;
 
     transition: .3s ease;
@@ -433,8 +415,8 @@ textarea {
     align-items: center;
     justify-content: center;
 
-    color: var(--c-gold);
-    background: var(--c-cream);
+    color: #C99A43;
+    background: #F7F4EC;
     border-radius: 50%;
 
     font-size: 18px;
@@ -443,8 +425,8 @@ textarea {
 .occasion-card h3 {
     margin: 18px 0 10px;
 
-    color: var(--c-teal);
-    font-family: var(--c-heading);
+    color: #28494D;
+    font-family: "Playfair Display", Georgia, serif;
     font-size: 21px;
     font-weight: 500;
 }
@@ -452,7 +434,7 @@ textarea {
 .occasion-card p {
     margin: 0;
 
-    color: var(--c-gray);
+    color: #77766F;
     font-size: 12px;
     line-height: 1.9;
 }
@@ -461,7 +443,7 @@ textarea {
 
 .catering-packages {
     padding: 95px 8%;
-    background: var(--c-cream);
+    background: #F7F4EC;
 }
 
 .package-grid {
@@ -473,8 +455,8 @@ textarea {
 .package-card {
     overflow: hidden;
 
-    background: var(--c-white);
-    border: 1px solid var(--c-border);
+    background: #FFFFFF;
+    border: 1px solid #E5DFD2;
     border-radius: 9px;
 
     transition: .3s ease;
@@ -506,7 +488,7 @@ textarea {
 }
 
 .package-tag {
-    color: var(--c-gold);
+    color: #C99A43;
     font-size: 10px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -515,15 +497,15 @@ textarea {
 .package-content h3 {
     margin: 13px 0;
 
-    color: var(--c-teal);
-    font-family: var(--c-heading);
+    color: #28494D;
+    font-family: "Playfair Display", Georgia, serif;
     font-size: 24px;
     font-weight: 500;
 }
 
 .package-content p {
     min-height: 70px;
-    color: var(--c-gray);
+    color: #77766F;
     font-size: 13px;
     line-height: 1.9;
 }
@@ -535,7 +517,7 @@ textarea {
 
     margin-top: 12px;
 
-    color: var(--c-teal);
+    color: #28494D;
     font-size: 12px;
     font-weight: 700;
 
@@ -543,14 +525,14 @@ textarea {
 }
 
 .package-content a:hover {
-    color: var(--c-gold);
+    color: #C99A43;
 }
 
 .package-note {
     margin-top: 28px;
     text-align: center;
 
-    color: var(--c-gray);
+    color: #77766F;
     font-size: 11px;
     line-height: 1.8;
 }
@@ -559,7 +541,7 @@ textarea {
 
 .why-bloom-catering {
     padding: 90px 8%;
-    background: var(--c-teal);
+    background: #28494D;
 }
 
 .why-bloom-heading {
@@ -571,8 +553,8 @@ textarea {
 .why-bloom-heading h2 {
     margin: 18px 0;
 
-    color: var(--c-cream);
-    font-family: var(--c-heading);
+    color: #F7F4EC;
+    font-family: "Playfair Display", Georgia, serif;
     font-size: clamp(36px, 4vw, 47px);
     font-weight: 500;
     line-height: 1.2;
@@ -609,13 +591,13 @@ textarea {
 .why-bloom-item > i {
     margin-bottom: 17px;
 
-    color: var(--c-gold-light);
+    color: #D9B66D;
     font-size: 30px;
 }
 
 .why-bloom-item h3 {
-    color: var(--c-cream);
-    font-family: var(--c-heading);
+    color: #F7F4EC;
+    font-family: "Playfair Display", Georgia, serif;
     font-size: 19px;
     font-weight: 500;
 }
@@ -657,25 +639,25 @@ textarea {
     margin-top: 35px;
     padding: 20px;
 
-    background: var(--c-cream);
-    border-left: 3px solid var(--c-gold);
+    background: #F7F4EC;
+    border-left: 3px solid #C99A43;
 }
 
 .inquiry-contact-note > i {
     margin-top: 4px;
-    color: var(--c-gold);
+    color: #C99A43;
     font-size: 20px;
 }
 
 .inquiry-contact-note strong {
-    color: var(--c-teal);
+    color: #28494D;
     font-size: 13px;
 }
 
 .inquiry-contact-note p {
     margin: 6px 0 0;
 
-    color: var(--c-gray);
+    color: #77766F;
     font-size: 12px;
     line-height: 1.7;
 }
@@ -683,8 +665,8 @@ textarea {
 .catering-form {
     padding: 38px;
 
-    background: var(--c-white);
-    border: 1px solid var(--c-border);
+    background: #FFFFFF;
+    border: 1px solid #E5DFD2;
     border-radius: 9px;
 
     box-shadow: 0 8px 25px rgba(41,43,41,.04);
@@ -693,8 +675,8 @@ textarea {
 .catering-form h3 {
     margin: 0 0 8px;
 
-    color: var(--c-teal);
-    font-family: var(--c-heading);
+    color: #28494D;
+    font-family: "Playfair Display", Georgia, serif;
     font-size: 29px;
     font-weight: 500;
 }
@@ -702,7 +684,7 @@ textarea {
 .form-description {
     margin: 0 0 27px;
 
-    color: var(--c-gray);
+    color: #77766F;
     font-size: 12px;
 }
 
@@ -720,7 +702,7 @@ textarea {
     display: block;
     margin-bottom: 9px;
 
-    color: var(--c-dark);
+    color: #292B29;
     font-size: 12px;
     font-weight: 700;
 }
@@ -732,14 +714,14 @@ textarea {
     min-width: 0;
     padding: 13px 14px;
 
-    color: var(--c-dark);
+    color: #292B29;
     background: #FCFBF8;
 
-    border: 1px solid var(--c-border);
+    border: 1px solid #E5DFD2;
     border-radius: 5px;
     outline: none;
 
-    font-family: var(--c-body);
+    font-family: "DM Sans", Arial, sans-serif;
     font-size: 12px;
 
     transition: border-color .3s ease, box-shadow .3s ease;
@@ -758,7 +740,7 @@ textarea {
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
-    border-color: var(--c-gold);
+    border-color: #C99A43;
     box-shadow: 0 0 0 3px rgba(201,154,67,.12);
 }
 
@@ -777,8 +759,8 @@ textarea {
     justify-content: center;
     gap: 12px;
 
-    color: var(--c-dark);
-    background: var(--c-gold);
+    color: #292B29;
+    background: #C99A43;
     border: none;
     border-radius: 30px;
 
@@ -790,13 +772,13 @@ textarea {
 }
 
 .catering-submit-button:hover {
-    background: var(--c-gold-light);
+    background: #D9B66D;
     transform: translateY(-2px);
 }
 
 .form-status {
     margin: 14px 0 0;
-    color: var(--c-teal);
+    color: #28494D;
     font-size: 12px;
     line-height: 1.7;
     text-align: center;
@@ -808,14 +790,14 @@ textarea {
     padding: 85px 20px;
     text-align: center;
 
-    background: var(--c-teal);
+    background: #28494D;
 }
 
 .catering-final-cta h2 {
     margin: 20px 0 12px;
 
-    color: var(--c-cream);
-    font-family: var(--c-heading);
+    color: #F7F4EC;
+    font-family: "Playfair Display", Georgia, serif;
     font-size: clamp(34px, 4vw, 47px);
     font-weight: 500;
 }
@@ -831,8 +813,8 @@ textarea {
 .catering-footer {
     padding: 60px 8% 20px;
 
-    color: var(--c-cream);
-    background: var(--c-teal);
+    color: #F7F4EC;
+    background: #28494D;
 
     border-top: 1px solid rgba(201,154,67,.35);
 }
@@ -874,7 +856,7 @@ textarea {
     align-items: center;
     justify-content: center;
 
-    color: var(--c-cream);
+    color: #F7F4EC;
     border: 1px solid rgba(255,255,255,.3);
     border-radius: 50%;
 
@@ -882,16 +864,16 @@ textarea {
 }
 
 .catering-socials a:hover {
-    color: var(--c-dark);
-    background: var(--c-gold);
-    border-color: var(--c-gold);
+    color: #292B29;
+    background: #C99A43;
+    border-color: #C99A43;
 }
 
 .catering-footer-column h3 {
     margin: 10px 0 22px;
 
-    color: var(--c-gold);
-    font-family: var(--c-heading);
+    color: #C99A43;
+    font-family: "Playfair Display", Georgia, serif;
     font-size: 19px;
     font-weight: 500;
 }
@@ -900,13 +882,13 @@ textarea {
     display: block;
     margin-bottom: 13px;
 
-    color: var(--c-cream);
+    color: #F7F4EC;
     font-size: 13px;
     transition: color .3s ease;
 }
 
 .catering-footer-column a:hover {
-    color: var(--c-gold-light);
+    color: #D9B66D;
 }
 
 .catering-footer-bottom {
