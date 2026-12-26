@@ -49,32 +49,44 @@ document.addEventListener("DOMContentLoaded", function () {
         })
     );
 
-    const fulfillment = order.fulfillment || "pickup";
+    const fulfillment = order.orderType || order.fulfillment || "pickup";
 
     setText(
         "fulfillmentType",
-        fulfillment === "delivery" ? "Home Delivery" : "Store Pickup"
+        String(fulfillment).toLowerCase().indexOf("deliver") !== -1
+            ? "Home Delivery"
+            : fulfillment === "Dine-In" ? "Dine-in" : "Store Pickup"
     );
 
     setText(
         "paymentMethod",
-        order.payment === "cash"
+        order.paymentMethod || (order.payment === "cash"
             ? "Cash on Delivery / Pickup"
-            : order.payment
+            : order.payment)
     );
 
-    setText("orderStatus", order.status || "Pending");
+    const statusElement = document.getElementById("orderStatus");
+    function updateStatus(status) {
+        const currentStatus = status || "Pending";
+        statusElement.textContent = currentStatus;
+        statusElement.className = "status-badge status-" +
+            currentStatus.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    }
+    updateStatus(order.status);
+    const trackOrderLink = document.getElementById("trackOrderLink");
+    trackOrderLink.href = "customer/track-order.html?orderId=" +
+        encodeURIComponent(order.orderId);
 
     const deliveryDetails = document.getElementById("deliveryDetails");
 
-    if (fulfillment === "delivery") {
+    if (String(fulfillment).toLowerCase().indexOf("deliver") !== -1) {
         deliveryDetails.hidden = false;
 
-        const address = order.address || {};
+        const address = order.deliveryAddress || order.address || {};
 
         setText(
             "deliveryAddress",
-            [address.street, address.city, address.landmark]
+            [address.street, address.area, address.city, address.landmark]
                 .filter(Boolean)
                 .join(", ")
         );
@@ -122,4 +134,19 @@ document.addEventListener("DOMContentLoaded", function () {
     setText("deliveryFee", formatMoney(totals.delivery));
     setText("taxAmount", formatMoney(totals.tax));
     setText("totalAmount", formatMoney(totals.total));
+
+    window.addEventListener("storage", function (event) {
+        if (event.key !== window.BloomOrderStore.storageKey && event.key !== null) {
+            return;
+        }
+        try {
+            const latestOrder = window.BloomOrderStore.loadOrders()
+                .find(savedOrder => savedOrder.orderId === order.orderId);
+            if (latestOrder) {
+                updateStatus(latestOrder.status);
+            }
+        } catch (error) {
+            console.error("Could not refresh Bloom Café order status:", error);
+        }
+    });
 });

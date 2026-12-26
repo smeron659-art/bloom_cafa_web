@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#28494D">
+    <title>Track Your Order | Bloom Café</title>
+    <link rel="stylesheet" href="../../css/global.css">
+    <link rel="stylesheet" href="../../css/customer-orders.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="customer-orders-page">
+    <header class="customer-orders-header">
+        <a class="customer-orders-brand" href="../index.html">
+            <img src="../image/log.jpg" alt="Bloom Café">
+            <span>Bloom <strong>CAFÉ</strong></span>
+        </a>
+        <nav aria-label="Main navigation">
+            <a href="../index.html">Home</a>
+            <a href="../menu.html">Menu</a>
+            <a href="my-orders.html">My Orders</a>
+        </nav>
+    </header>
+
+    <main class="customer-orders-main track-main">
+        <p class="customer-eyebrow">BLOOM CAFÉ ORDER TRACKING</p>
+        <h1>Track your order</h1>
+        <p class="customer-intro">Enter your order number and the phone number used at checkout to see the latest progress.</p>
+
+        <form class="track-form" id="trackOrderForm">
+            <label for="orderNumberInput">Order number</label>
+            <input id="orderNumberInput" name="orderNumber" type="text" autocomplete="off" placeholder="For example, BLM-1234567890" required>
+            <label for="phoneInput">Customer phone number</label>
+            <input id="phoneInput" name="phone" type="tel" autocomplete="tel" placeholder="Phone number used at checkout" required>
+            <button class="customer-primary-button" type="submit">Track Order</button>
+        </form>
+        <div class="customer-notice" id="trackingMessage" role="alert" hidden></div>
+        <div class="customer-status-update" id="trackingStatusUpdate" role="status" aria-live="polite" hidden></div>
+
+        <section class="tracking-result" id="trackingResult" aria-live="polite" hidden>
+            <div class="tracking-result-heading">
+                <div>
+                    <p class="customer-eyebrow">ORDER <span id="trackedOrderNumber"></span></p>
+                    <h2 id="trackedOrderTitle"></h2>
+                    <p id="trackedOrderMeta"></p>
+                </div>
+                <span class="customer-order-status" id="trackedStatus"></span>
+            </div>
+            <div class="tracking-order-info" id="trackedOrderInfo"></div>
+            <p class="tracking-message" id="trackingStatusMessage"></p>
+            <h3>Order progress</h3>
+            <ol class="customer-timeline" id="trackingTimeline"></ol>
+            <div class="tracking-history">
+                <h3>Status history</h3>
+                <ol class="customer-history-list" id="trackingHistory"></ol>
+            </div>
+            <a class="customer-secondary-button" href="my-orders.html">View My Orders</a>
+        </section>
+    </main>
+
+    <footer class="customer-orders-footer">
+        <span>© <span id="trackYear"></span> Bloom Café</span>
+        <a href="../index.html">Back to Bloom Café</a>
+    </footer>
+
+    <script src="../../js/order-store.js"></script>
+    <script src="../../js/track-order.js"></script>
+</body>
+</html>

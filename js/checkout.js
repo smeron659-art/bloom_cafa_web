@@ -28,7 +28,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const footerYear = document.getElementById("checkoutFooterYear");
 
     const CART_KEY = "bloomCart";
-    const ORDERS_KEY = "bloomOrders";
     const LAST_ORDER_KEY = "bloomLastOrder";
 
      
@@ -384,35 +383,8 @@ document.addEventListener("DOMContentLoaded", function () {
      
 
     function saveOrder(order) {
-
-        let orders = [];
-
-        try {
-
-            orders = JSON.parse(
-                localStorage.getItem(ORDERS_KEY)
-            ) || [];
-
-        } catch (error) {
-
-            orders = [];
-        }
-
-        if (!Array.isArray(orders)) {
-            orders = [];
-        }
-
-        orders.push(order);
-
-        localStorage.setItem(
-            ORDERS_KEY,
-            JSON.stringify(orders)
-        );
-
-        localStorage.setItem(
-            LAST_ORDER_KEY,
-            JSON.stringify(order)
-        );
+        const savedOrder = window.BloomOrderStore.saveOrder(order);
+        localStorage.setItem(LAST_ORDER_KEY, JSON.stringify(savedOrder));
     }
 
 

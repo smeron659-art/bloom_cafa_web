@@ -175,17 +175,7 @@ document.addEventListener("DOMContentLoaded", function () {
             status: "Pending"
         };
 
-        const savedOrders = JSON.parse(
-            localStorage.getItem("bloomOrders") || "[]"
-        );
-
-        savedOrders.push(completedOrder);
-
-        localStorage.setItem("bloomOrders", JSON.stringify(savedOrders));
-        localStorage.setItem(
-            "bloomLastOrder",
-            JSON.stringify(completedOrder)
-        );
+        window.BloomOrderStore.saveOrder(completedOrder);
 
         localStorage.removeItem("bloomPendingOrder");
         localStorage.removeItem("bloomCart");

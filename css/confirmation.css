@@ -181,6 +181,41 @@ a {
     border-radius: 30px;
 }
 
+.status-badge.status-pending {
+    color: #805F1F;
+    background: #FBF1D9;
+}
+
+.status-badge.status-confirmed {
+    color: #28695B;
+    background: #E3F2ED;
+}
+
+.status-badge.status-preparing {
+    color: #355E91;
+    background: #E5EEF8;
+}
+
+.status-badge.status-ready {
+    color: #416D38;
+    background: #E7F2E4;
+}
+
+.status-badge.status-out-for-delivery {
+    color: #684D92;
+    background: #EEE8F7;
+}
+
+.status-badge.status-delivered {
+    color: #285B35;
+    background: #DDEBE0;
+}
+
+.status-badge.status-cancelled {
+    color: #8A4D48;
+    background: #F5E7E5;
+}
+
  
 .detail-grid {
     display: grid;
