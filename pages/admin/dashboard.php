@@ -10,7 +10,7 @@ requireAdmin();
     <meta name="theme-color" content="#28494D">
     <title>Admin Dashboard | Bloom Café</title>
     <link rel="stylesheet" href="../../css/global.css">
-    <link rel="stylesheet" href="../../css/admin.css?v=20261229-dashboard-finalstyle">
+    <link rel="stylesheet" href="../../css/admin.css?v=20261230-dashboard-no-refresh">
 </head>
 <body class="admin-page">
     <header class="admin-topbar">
@@ -41,9 +41,6 @@ requireAdmin();
                     <span>Today</span>
                     <time id="dashboardDate"></time>
                 </div>
-                <button class="refresh-button" id="refreshOrders" type="button">
-                    <span aria-hidden="true">↻</span> Refresh data
-                </button>
             </div>
         </section>
 
@@ -114,6 +111,6 @@ requireAdmin();
         </footer>
     </main>
 
-    <script src="../../js/admin.js?v=20261229-dashboard-finalstyle"></script>
+    <script src="../../js/admin.js?v=20261230-dashboard-no-refresh"></script>
 </body>
 </html>

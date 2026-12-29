@@ -3,7 +3,6 @@
 document.addEventListener("DOMContentLoaded", function () {
     const message = document.getElementById("dashboardMessage");
     const updated = document.getElementById("dashboardUpdated");
-    const refreshButton = document.getElementById("refreshOrders");
     const liveDot = document.querySelector(".summary-live-dot");
     let isLoading = false;
 
@@ -35,8 +34,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         isLoading = true;
-        refreshButton.disabled = true;
-        refreshButton.classList.add("is-loading");
         try {
             const response = await fetch("../../Php/get_orders.php", {
                 cache: "no-store",
@@ -85,12 +82,9 @@ document.addEventListener("DOMContentLoaded", function () {
             console.error("Could not load Bloom Café dashboard summary:", error);
         } finally {
             isLoading = false;
-            refreshButton.disabled = false;
-            refreshButton.classList.remove("is-loading");
         }
     }
 
-    refreshButton.addEventListener("click", loadSummary);
     window.addEventListener("focus", loadSummary);
     window.setInterval(loadSummary, 30000);
     loadSummary();
