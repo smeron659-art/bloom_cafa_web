@@ -1,9 +1,12 @@
+"use strict";
+
 const loginForm = document.getElementById("adminLoginForm");
 const passwordInput = document.getElementById("password");
 const togglePassword = document.getElementById("togglePassword");
 const loginMessage = document.getElementById("loginMessage");
+const loginButton = document.getElementById("loginButton");
 
-togglePassword.addEventListener("click", () => {
+togglePassword.addEventListener("click", function () {
     const isPassword = passwordInput.type === "password";
 
     passwordInput.type = isPassword ? "text" : "password";
@@ -14,22 +17,34 @@ togglePassword.addEventListener("click", () => {
     );
 });
 
-loginForm.addEventListener("submit", (event) => {
+loginForm.addEventListener("submit", async function (event) {
     event.preventDefault();
-
-    const email = document.getElementById("email").value.trim();
-    const password = passwordInput.value;
-
     loginMessage.hidden = true;
+    loginButton.disabled = true;
 
-    if (!email || !password) {
-        showMessage("Please enter your email address and password.");
-        return;
+    try {
+        const response = await fetch("../../Php/admin-login.php", {
+            method: "POST",
+            headers: { "Accept": "application/json" },
+            body: new FormData(loginForm)
+        });
+        let result;
+        try {
+            result = await response.json();
+        } catch {
+            throw new Error("The sign-in service returned an invalid response.");
+        }
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Sign-in failed.");
+        }
+
+        window.location.replace("dashboard.php");
+    } catch (error) {
+        showMessage(error.message || "Sign-in failed. Please try again.");
+    } finally {
+        loginButton.disabled = false;
     }
-
-    showMessage(
-        "The login service is not connected yet. Connect the secure authentication service before signing in."
-    );
 });
 
 function showMessage(message) {

@@ -26,12 +26,12 @@
     <main class="customer-orders-main">
         <p class="customer-eyebrow">YOUR BLOOM CAFÉ ORDERS</p>
         <h1>My Orders</h1>
-        <p class="customer-intro">Review your orders saved in this browser, view their details, or track their progress.</p>
+        <p class="customer-intro">Review recent orders from this browser, view their details, or track their progress.</p>
         <div class="customer-notice" id="ordersMessage" role="status" hidden></div>
         <div class="customer-status-update" id="customerStatusUpdate" role="status" aria-live="polite" hidden></div>
         <section class="customer-order-list" id="customerOrderList" aria-live="polite"></section>
         <p class="customer-empty" id="emptyCustomerOrders" hidden>
-            No orders are saved in this browser yet. <a href="../menu.html">Explore the menu</a> to place an order.
+            No orders are saved in this browser yet. <a href="track-order.html">Track an order</a> with your order number and checkout phone, or <a href="../menu.html">explore the menu</a>.
         </p>
     </main>
 
@@ -52,6 +52,6 @@
     </dialog>
 
     <script src="../../js/order-store.js"></script>
-    <script src="../../js/my-orders.js"></script>
+    <script src="../../js/my-orders.js?v=20261229-orders-list-fix"></script>
 </body>
 </html>

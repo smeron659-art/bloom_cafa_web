@@ -53,14 +53,12 @@ function loadMenuCart() {
 
     }
 
-    return {
-        1: 1,
-        4: 1
-    };
+    return {};
 
 }
 
 let menuCartData = loadMenuCart();
+let menuProducts = [];
 
 
  
@@ -84,7 +82,7 @@ function menuPrice(price) {
 
 function displayMenuProducts() {
 
-    let filteredProducts = products.filter(product => {
+    let filteredProducts = menuProducts.filter(product => {
 
         const categoryMatch =
             selectedCategory === "all" ||
@@ -157,13 +155,13 @@ function displayMenuProducts() {
             <div class="menu-product-image">
 
                 <img
-                    src="${product.image}"
-                    alt="${product.name}"
+                    src="${escapeMenuHTML(product.image)}"
+                    alt="${escapeMenuHTML(product.name)}"
                     loading="lazy"
                 >
 
                 <span class="menu-product-badge ${product.badgeClass || ""}">
-                    ${product.badge}
+                    ${escapeMenuHTML(product.badge)}
                 </span>
 
             </div>
@@ -171,12 +169,12 @@ function displayMenuProducts() {
             <div class="menu-product-info">
 
                 <span class="menu-product-category">
-                    ${product.category}
+                    ${escapeMenuHTML(product.category)}
                 </span>
 
-                <h3>${product.name}</h3>
+                <h3>${escapeMenuHTML(product.name)}</h3>
 
-                <p>${product.description}</p>
+                <p>${escapeMenuHTML(product.description)}</p>
 
                 <div class="menu-product-bottom">
 
@@ -224,6 +222,18 @@ function updateActiveFilters() {
 
     });
 
+}
+
+function escapeMenuHTML(value) {
+    return String(value || "").replace(/[&<>"']/g, function (character) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[character];
+    });
 }
 
 
@@ -301,7 +311,7 @@ function saveMenuCart() {
 
 function addMenuProduct(id) {
 
-    const product = products.find(
+    const product = menuProducts.find(
         item => item.id === Number(id)
     );
 
@@ -379,7 +389,7 @@ function displayMenuCart() {
 
     entries.forEach(([id, quantity]) => {
 
-        const product = products.find(
+        const product = menuProducts.find(
             item => item.id === Number(id)
         );
 
@@ -466,7 +476,7 @@ function updateMenuCart() {
 
     Object.entries(menuCartData).forEach(([id, quantity]) => {
 
-        const product = products.find(
+        const product = menuProducts.find(
             item => item.id === Number(id)
         );
 
@@ -604,8 +614,18 @@ document.getElementById("year").textContent =
 
  
 
-displayMenuProducts();
-
-updateActiveFilters();
-
-updateMenuCart();
+productsReady.then(function (loadedProducts) {
+    menuProducts = loadedProducts;
+    displayMenuProducts();
+    updateActiveFilters();
+    updateMenuCart();
+}).catch(function (error) {
+    console.error("Could not load Bloom Café menu:", error);
+    productCount.textContent = "Menu could not be loaded. Please try again.";
+    menuGrid.innerHTML = `
+        <div class="menu-empty-results">
+            <h3>Menu unavailable</h3>
+            <p>Please refresh the page or contact Bloom Café.</p>
+        </div>
+    `;
+});

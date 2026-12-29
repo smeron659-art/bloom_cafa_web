@@ -1,0 +1,134 @@
+.admin-tools-page {
+    padding: 0;
+}
+
+.admin-tools-page .container {
+    padding-top: 36px;
+}
+
+.cafe-admin-nav {
+    min-height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 11px max(5%, calc((100% - 1300px) / 2));
+    background: #28494D;
+    color: #F7F4EC;
+}
+
+.cafe-admin-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: #F7F4EC;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.cafe-admin-mark {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #C99A43;
+    border-radius: 50%;
+    color: #D9B66D;
+    font-size: 24px;
+}
+
+.cafe-admin-brand strong {
+    color: #D9B66D;
+    font-size: 11px;
+    letter-spacing: 1.4px;
+}
+
+.cafe-admin-brand small {
+    display: block;
+    margin-top: 3px;
+    color: #D1DAD5;
+    font-family: Arial, sans-serif;
+    font-size: 8px;
+    letter-spacing: 1.8px;
+}
+
+.cafe-admin-nav nav {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.cafe-admin-nav nav a {
+    padding: 10px 13px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    color: #F7F4EC;
+    font-size: 12px;
+    text-decoration: none;
+    transition: background-color .2s, border-color .2s, color .2s;
+}
+
+.cafe-admin-nav nav form {
+    margin: 0;
+}
+
+.cafe-admin-logout {
+    padding: 10px 13px;
+    border: 1px solid rgba(217, 182, 109, .55);
+    border-radius: 4px;
+    background: transparent;
+    color: #F7F4EC;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+}
+
+.cafe-admin-logout:hover,
+.cafe-admin-logout:focus-visible {
+    background: rgba(255, 255, 255, .08);
+    color: #D9B66D;
+}
+
+.cafe-admin-nav nav a:hover,
+.cafe-admin-nav nav a:focus-visible,
+.cafe-admin-nav nav a.active {
+    border-color: rgba(217, 182, 109, .55);
+    background: rgba(255, 255, 255, .08);
+    color: #D9B66D;
+}
+
+.cafe-admin-nav nav .cafe-admin-home {
+    margin-left: 6px;
+    border-color: #C99A43;
+    color: #D9B66D;
+}
+
+.cafe-admin-home span {
+    margin-left: 4px;
+}
+
+@media (max-width: 700px) {
+    .cafe-admin-nav {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+        padding: 14px 5%;
+    }
+
+    .cafe-admin-nav nav {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    .cafe-admin-nav nav a {
+        padding: 8px 10px;
+        font-size: 11px;
+    }
+
+    .cafe-admin-nav nav .cafe-admin-home {
+        margin-left: 0;
+    }
+}

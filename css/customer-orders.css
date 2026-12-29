@@ -89,6 +89,12 @@
     font-size: 12px;
 }
 
+.customer-notice.error {
+    border-color: #8A4D48;
+    background: #F5E7E5;
+    color: #8A4D48;
+}
+
 .customer-status-update {
     margin: 16px 0;
     padding: 13px 16px;
@@ -178,6 +184,11 @@
 }
 
 .status-delivered {
+    background: #DDEBE0;
+    color: #285B35;
+}
+
+.status-completed {
     background: #DDEBE0;
     color: #285B35;
 }

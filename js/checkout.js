@@ -1,7 +1,7 @@
 
  
 
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", async function () {
 
     const checkoutForm = document.getElementById("checkoutForm");
 
@@ -24,12 +24,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const placeOrderButton = document.getElementById("placeOrderButton");
     const placeOrderText = document.getElementById("placeOrderText");
     const checkoutTerms = document.getElementById("checkoutTerms");
+    const checkoutMessage = document.getElementById("checkoutMessage");
 
     const footerYear = document.getElementById("checkoutFooterYear");
 
     const CART_KEY = "bloomCart";
-    const LAST_ORDER_KEY = "bloomLastOrder";
-
      
     const DELIVERY_FEE = 0;
 
@@ -112,56 +111,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const items = [];
 
-        if (Array.isArray(cart)) {
-
-            cart.forEach(cartItem => {
-
-                const product = productList.find(item =>
-                    String(item.id) === String(
-                        cartItem.id || cartItem.productId
-                    )
-                );
-
-                const source = product || cartItem;
-
-                const quantity = Number(
-                    cartItem.quantity || cartItem.qty || 1
-                );
-
-                const price = Number(source.price) || 0;
-
-                if (!source.name || quantity <= 0) return;
-
-                items.push({
-                    id: source.id,
-                    name: source.name,
-                    price: price,
-                    quantity: quantity
-                });
-            });
-
-        } else {
-
-            Object.entries(cart).forEach(([id, quantity]) => {
-
-                const product = productList.find(item =>
-                    String(item.id) === String(id)
-                );
-
-                if (!product) return;
-
-                const qty = Number(quantity);
-
-                if (qty <= 0) return;
-
-                items.push({
-                    id: product.id,
-                    name: product.name,
-                    price: Number(product.price) || 0,
-                    quantity: qty
-                });
-            });
+        if (!cart || typeof cart !== "object" || Array.isArray(cart)) {
+            return items;
         }
+
+        Object.entries(cart).forEach(([id, quantity]) => {
+            const product = productList.find(item =>
+                String(item.id) === String(id)
+            );
+            const qty = Number(quantity);
+
+            if (!product || !Number.isInteger(qty) || qty <= 0) return;
+
+            items.push({
+                id: product.id,
+                name: product.name,
+                price: Number(product.price) || 0,
+                quantity: qty
+            });
+        });
 
         return items;
     }
@@ -382,13 +350,50 @@ document.addEventListener("DOMContentLoaded", function () {
 
      
 
-    function saveOrder(order) {
-        const savedOrder = window.BloomOrderStore.saveOrder(order);
-        localStorage.setItem(LAST_ORDER_KEY, JSON.stringify(savedOrder));
+   async function saveOrder(order) {
+
+    const response = await fetch("../Php/place-order.php", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(order)
+    });
+
+    let result;
+    try {
+        result = await response.json();
+    } catch (error) {
+        throw new Error("The order service returned an invalid response.");
     }
+
+    if (!response.ok || !result.success) {
+        throw new Error(result.message || "Could not place your order.");
+    }
+
+    const savedOrder = Object.assign({}, order, result.order || {});
+    savedOrder.orderId = String(result.order_id);
+    localStorage.setItem("bloomLastOrder", JSON.stringify(savedOrder));
+    window.BloomOrderStore.saveOrder(savedOrder);
+
+    return savedOrder;
+}
 
 
      
+
+    placeOrderButton.disabled = true;
+    try {
+        await productsReady;
+    } catch (error) {
+        console.error("Could not load checkout products:", error);
+        checkoutItems.textContent = "Menu data could not be loaded. Please try again.";
+        if (checkoutMessage) {
+            checkoutMessage.textContent = "Checkout is unavailable because the menu could not be loaded.";
+            checkoutMessage.hidden = false;
+        }
+        return;
+    }
 
     document.querySelectorAll('input[name="orderType"]').forEach(radio => {
 
@@ -399,8 +404,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
      
 
-    checkoutForm.addEventListener("submit", function (event) {
-
+    checkoutForm.addEventListener("submit", async function (event) {
         event.preventDefault();
 
         currentCartItems = buildCartItems();
@@ -425,7 +429,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         try {
 
-            saveOrder(order);
+            await saveOrder(order);
 
             localStorage.removeItem(CART_KEY);
 
@@ -435,7 +439,12 @@ document.addEventListener("DOMContentLoaded", function () {
 
             console.error("Order submission failed:", error);
 
-            alert("We could not save your order. Please try again.");
+            if (checkoutMessage) {
+                checkoutMessage.textContent = error.message || "We could not save your order. Please try again.";
+                checkoutMessage.hidden = false;
+            } else {
+                alert(error.message || "We could not save your order. Please try again.");
+            }
 
             placeOrderButton.disabled = false;
 

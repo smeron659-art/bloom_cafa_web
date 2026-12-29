@@ -5,6 +5,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const list = document.getElementById("customerOrderList");
     const empty = document.getElementById("emptyCustomerOrders");
     const message = document.getElementById("ordersMessage");
+
+
+
     const statusUpdate = document.getElementById("customerStatusUpdate");
     const dialog = document.getElementById("customerDetailsDialog");
     const detailsContent = document.getElementById("customerDetailsContent");
@@ -230,11 +233,21 @@ document.addEventListener("DOMContentLoaded", function () {
         ).forEach(order => {
             const card = document.createElement("article");
             card.className = "customer-order-card";
+
+
+
+
+            
             const heading = document.createElement("div");
             heading.className = "customer-card-heading";
+
+
+
             const orderHeading = document.createElement("div");
             const title = document.createElement("h2");
             title.textContent = order.orderId;
+
+
             const date = document.createElement("p");
             date.textContent = formatDate(order.date || order.createdAt);
             orderHeading.append(title, date);
@@ -286,7 +299,21 @@ document.addEventListener("DOMContentLoaded", function () {
     function refreshOrders() {
         try {
             const previousStatuses = new Map(orders.map(order => [order.orderId, order.status]));
-            orders = store.loadOrders().sort((left, right) =>
+            let savedOrders = store.loadOrders();
+            const lastOrderData = window.localStorage.getItem("bloomLastOrder");
+
+            if (lastOrderData) {
+                const lastOrder = JSON.parse(lastOrderData);
+                const lastOrderId = lastOrder && typeof lastOrder === "object"
+                    ? String(lastOrder.orderId || "")
+                    : "";
+                if (lastOrderId &&
+                    !savedOrders.some(order => order.orderId === lastOrderId)) {
+                    savedOrders = store.saveOrders(savedOrders.concat(lastOrder));
+                }
+            }
+
+            orders = savedOrders.sort((left, right) =>
                 new Date(right.date || right.createdAt || 0) -
                 new Date(left.date || left.createdAt || 0)
             );
@@ -307,7 +334,7 @@ document.addEventListener("DOMContentLoaded", function () {
         } catch (error) {
             orders = [];
             renderOrders();
-            message.textContent = "Orders could not be loaded from this browser. Check the saved order data or browser storage settings.";
+            message.textContent = "Your saved orders could not be loaded. Please refresh the page or check your browser storage settings.";
             message.hidden = false;
             console.error("Could not read Bloom Café orders:", error);
         }

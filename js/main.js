@@ -30,10 +30,7 @@ function loadCart() {
 
     }
 
-    return {
-        1: 1,
-        4: 1
-    };
+    return {};
 
 }
 
@@ -439,10 +436,21 @@ document.getElementById("year").textContent =
     new Date().getFullYear();
 
 
-displayProducts(
-    products.filter(product =>
-        featuredProducts.includes(product.id)
-    )
-);
+productsReady.then(function () {
+    const searchTerm = searchInput.value.trim().toLowerCase();
+    const visibleProducts = searchTerm
+        ? products.filter(product =>
+            product.name.toLowerCase().includes(searchTerm) ||
+            product.category.includes(searchTerm) ||
+            product.description.toLowerCase().includes(searchTerm)
+        )
+        : products.filter(product =>
+            featuredProducts.includes(product.id)
+        );
 
-updateCart();
+    displayProducts(visibleProducts);
+    updateCart();
+}).catch(function (error) {
+    console.error("Could not load Bloom Café products:", error);
+    productGrid.textContent = "Menu could not be loaded. Please try again.";
+});

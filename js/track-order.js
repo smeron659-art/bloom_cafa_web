@@ -1,218 +1,256 @@
-"use strict";
-
 document.addEventListener("DOMContentLoaded", function () {
-    const store = window.BloomOrderStore;
     const form = document.getElementById("trackOrderForm");
-    const orderInput = document.getElementById("orderNumberInput");
-    const phoneInput = document.getElementById("phoneInput");
     const message = document.getElementById("trackingMessage");
     const statusUpdate = document.getElementById("trackingStatusUpdate");
     const result = document.getElementById("trackingResult");
-    let verifiedOrderId = null;
-    let lastSeenStatus = null;
+    const submitButton = form.querySelector('button[type="submit"]');
+    const orderInput = document.getElementById("orderNumberInput");
+    const phoneInput = document.getElementById("phoneInput");
+    let trackedOrderId = "";
+    let trackedPhone = "";
+    let lastStatus = "";
+    let refreshTimer = null;
+    let isRefreshing = false;
 
-    document.getElementById("trackYear").textContent = String(new Date().getFullYear());
-    const requestedOrder = new URLSearchParams(window.location.search).get("orderId");
-    if (requestedOrder) {
-        orderInput.value = requestedOrder;
+    const statusSteps = [
+        { status: "Pending", label: "Order received" },
+        { status: "Confirmed", label: "Order confirmed" },
+        { status: "Preparing", label: "Preparing your food" },
+        { status: "Ready", label: "Ready" },
+        { status: "Completed", label: "Completed" }
+    ];
+
+    const statusMessages = {
+        Pending: "Your order has been received by Bloom Café.",
+        Confirmed: "Bloom Café has confirmed your order.",
+        Preparing: "The kitchen is preparing your food.",
+        Ready: "Your order is ready.",
+        Completed: "Your order is complete.",
+        Cancelled: "This order has been cancelled."
+    };
+
+    function showMessage(text, isError) {
+        message.textContent = text;
+        message.classList.toggle("error", Boolean(isError));
+        message.hidden = !text;
+    }
+
+    function formatMoney(amount) {
+        const value = Number(amount);
+        return Number.isFinite(value)
+            ? value.toLocaleString("en-ET", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }) + " ETB"
+            : "Amount unavailable";
     }
 
     function formatDate(value) {
-        const date = value ? new Date(value) : null;
-        return date && !Number.isNaN(date.getTime())
-            ? date.toLocaleString("en-GB", {
-                day: "2-digit",
-                month: "short",
-                year: "numeric",
-                hour: "2-digit",
-                minute: "2-digit"
-            })
-            : "Date unavailable";
+        if (!value) {
+            return "Not available";
+        }
+        const date = new Date(value.replace(" ", "T"));
+        return Number.isNaN(date.getTime()) ? value : date.toLocaleString();
     }
 
-    function phoneDigits(value) {
-        return String(value || "").replace(/\D/g, "");
+    function renderItems(items) {
+        const list = document.getElementById("trackingItems");
+        list.replaceChildren();
+
+        items.forEach(function (item) {
+            const row = document.createElement("li");
+            const name = document.createElement("span");
+            const quantity = document.createElement("span");
+            name.textContent = item.food_name;
+            quantity.textContent = item.quantity + " × " + formatMoney(item.unit_price);
+            row.append(name, quantity);
+            list.appendChild(row);
+        });
     }
 
-    function statusClass(status) {
-        return "status-" + status.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    function orderTypeLabel(order) {
+        return order.orderType === "Dine-In"
+            ? "Dine-in" + (order.tableNumber ? " · Table " + order.tableNumber : "")
+            : order.orderType;
     }
 
-    function renderOrder(order) {
-        lastSeenStatus = order.status;
-        document.getElementById("trackedOrderNumber").textContent = order.orderId;
-        document.getElementById("trackedOrderTitle").textContent =
-            order.orderType === "Dine-In" ? "Dine-in order" : "Delivery order";
-        document.getElementById("trackedOrderMeta").textContent =
-            formatDate(order.date || order.createdAt) + " · " + order.paymentStatus;
-        const badge = document.getElementById("trackedStatus");
-        badge.textContent = order.status;
-        badge.className = "customer-order-status " + statusClass(order.status);
-        document.getElementById("trackingStatusMessage").textContent =
-            store.getStatusMessage(order.status, order.orderType);
-        const info = document.getElementById("trackedOrderInfo");
-        const quantity = order.items.reduce((sum, item) =>
-            sum + Number(item.quantity || item.qty || 1), 0);
-        const total = order.totals && order.totals.total !== undefined
-            ? Number(order.totals.total)
-            : NaN;
-        const amount = Number.isFinite(total)
-            ? total
-            : order.items.reduce((sum, item) =>
-                sum + Number(item.price || 0) * Number(item.quantity || item.qty || 1), 0);
-        info.replaceChildren();
-        [
-            ["Items", String(quantity)],
-            ["Total", amount.toLocaleString("en-ET", {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2
-            }) + " ETB"]
-        ].forEach(([label, value]) => {
-            const detail = document.createElement("span");
-            const title = document.createElement("strong");
-            title.textContent = label + ": ";
-            detail.append(title, document.createTextNode(value));
-            info.appendChild(detail);
+    function renderProgress(order) {
+        const list = document.getElementById("trackingTimeline");
+        list.replaceChildren();
+
+        const currentStatus = order.status;
+        const activeIndex = statusSteps.findIndex(function (step) {
+            return step.status === currentStatus;
         });
 
-        const steps = store.getProgressSteps(order.orderType);
-        const previousStatus = order.status === "Cancelled" && order.statusHistory.length > 1
-            ? order.statusHistory[order.statusHistory.length - 2].newStatus
-            : "";
-        const activeStatus = order.status === "Cancelled" ? previousStatus : order.status;
-        const activeIndex = steps.findIndex(step => step.status === activeStatus);
-        const timeline = document.getElementById("trackingTimeline");
-        timeline.replaceChildren();
-        steps.forEach((step, index) => {
+        statusSteps.forEach(function (step, index) {
             const item = document.createElement("li");
-            const current = index === activeIndex && order.status !== "Cancelled";
-            const isComplete = index < activeIndex ||
-                (order.status === "Cancelled" && index === activeIndex);
+            const isCurrent = currentStatus !== "Cancelled" && index === activeIndex;
+            const isComplete = currentStatus !== "Cancelled" && index < activeIndex;
             item.className = isComplete
                 ? "is-complete"
-                : current ? "is-current" : "is-upcoming";
+                : isCurrent ? "is-current" : "is-upcoming";
+
             const dot = document.createElement("span");
             dot.className = "timeline-dot";
             dot.setAttribute("aria-hidden", "true");
+
             const content = document.createElement("div");
             const title = document.createElement("strong");
+            const detail = document.createElement("small");
             title.textContent = step.label;
-            const description = document.createElement("small");
-            description.textContent = store.getStatusMessage(step.status, order.orderType);
-            const historyEntry = order.statusHistory.slice().reverse()
-                .find(entry => entry.newStatus === step.status);
-            content.append(title, description);
-            if (historyEntry) {
+
+            if (currentStatus === "Cancelled") {
+                detail.textContent = "Not part of this cancelled order.";
+            } else if (index < activeIndex) {
+                detail.textContent = "Stage completed.";
+            } else if (index === activeIndex) {
+                detail.textContent = statusMessages[currentStatus] || currentStatus;
+            } else {
+                detail.textContent = "Waiting for this stage.";
+            }
+
+            content.append(title, detail);
+            if (isCurrent) {
                 const time = document.createElement("time");
-                time.textContent = formatDate(historyEntry.changedAt);
-                content.appendChild(time);
-            } else if (current) {
-                const time = document.createElement("time");
-                time.textContent = "Current stage";
+                time.textContent = "Current stage · " + formatDate(order.updatedAt);
                 content.appendChild(time);
             }
             item.append(dot, content);
-            timeline.appendChild(item);
+            list.appendChild(item);
         });
-        if (order.status === "Cancelled") {
-            const canceled = document.createElement("li");
-            canceled.className = "is-current";
+
+        if (currentStatus === "Cancelled") {
+            const item = document.createElement("li");
+            item.className = "is-current";
             const dot = document.createElement("span");
             dot.className = "timeline-dot";
-            dot.setAttribute("aria-hidden", "true");
-            const content = document.createElement("div");
             const title = document.createElement("strong");
+            const detail = document.createElement("small");
             title.textContent = "Cancelled";
-            const description = document.createElement("small");
-            description.textContent = store.getStatusMessage("Cancelled", order.orderType);
-            content.append(title, description);
-            canceled.append(dot, content);
-            timeline.appendChild(canceled);
+            detail.textContent = statusMessages.Cancelled;
+            const content = document.createElement("div");
+            content.append(title, detail);
+            item.append(dot, content);
+            list.appendChild(item);
         }
 
         const history = document.getElementById("trackingHistory");
         history.replaceChildren();
-        order.statusHistory.slice().reverse().forEach(entry => {
-            const line = document.createElement("li");
-            line.appendChild(document.createTextNode(
-                entry.previousStatus + " → " + entry.newStatus
-            ));
-            const details = document.createElement("span");
-            details.textContent = formatDate(entry.changedAt) + " · " + entry.staffName;
-            line.appendChild(details);
-            history.appendChild(line);
+        const latestUpdate = document.createElement("li");
+        latestUpdate.appendChild(document.createTextNode("Current status: " + currentStatus));
+        const timestamp = document.createElement("span");
+        timestamp.textContent = formatDate(order.updatedAt);
+        latestUpdate.appendChild(timestamp);
+        history.appendChild(latestUpdate);
+    }
+
+    function renderOrder(order) {
+        document.getElementById("trackedOrderNumber").textContent = order.orderId;
+        document.getElementById("trackedOrderTitle").textContent = "Order #" + order.orderId;
+        document.getElementById("trackedOrderMeta").textContent =
+            "Placed " + formatDate(order.createdAt) + " · " + orderTypeLabel(order);
+        const badge = document.getElementById("trackedStatus");
+        badge.textContent = order.status;
+        badge.className = "customer-order-status status-" +
+            order.status.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+        document.getElementById("trackingStatusMessage").textContent =
+            statusMessages[order.status] || "Your order status is " + order.status + ".";
+
+        const info = document.getElementById("trackedOrderInfo");
+        info.replaceChildren();
+        [
+            ["Order type", orderTypeLabel(order)],
+            ["Total", formatMoney(order.total)]
+        ].forEach(function (entry) {
+            const field = document.createElement("div");
+            const label = document.createElement("span");
+            const value = document.createElement("strong");
+            label.textContent = entry[0] + ": ";
+            value.textContent = entry[1];
+            field.append(label, value);
+            info.appendChild(field);
         });
+
+        renderItems(order.items);
+        renderProgress(order);
         result.hidden = false;
     }
 
-    function findVerifiedOrder() {
-        const orderId = orderInput.value.trim().toLowerCase();
-        const phone = phoneDigits(phoneInput.value);
-        if (!orderId || !phone) {
-            return null;
+    async function refreshOrder() {
+        if (isRefreshing || !trackedOrderId || !trackedPhone) {
+            return;
         }
-        return store.loadOrders().find(order =>
-            order.orderId.toLowerCase() === orderId &&
-            phoneDigits((order.customer && order.customer.phone) || order.phone) === phone
-        ) || null;
+
+        isRefreshing = true;
+        try {
+            const response = await fetch("../../Php/track-order.php", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    orderId: trackedOrderId,
+                    phone: trackedPhone
+                })
+            });
+            const data = await response.json();
+
+            if (!response.ok || !data.success) {
+                throw new Error(data.message || "The order status could not be loaded.");
+            }
+
+            if (lastStatus && lastStatus !== data.order.status) {
+                statusUpdate.textContent =
+                    "Your order status changed from " + lastStatus + " to " + data.order.status + ".";
+                statusUpdate.hidden = false;
+            }
+
+            lastStatus = data.order.status;
+            renderOrder(data.order);
+            showMessage("", false);
+            if (!refreshTimer) {
+                refreshTimer = window.setInterval(function () {
+                    refreshOrder();
+                }, 15000);
+            }
+        } catch (error) {
+            showMessage(error.message || "The order status could not be loaded.", true);
+        } finally {
+            isRefreshing = false;
+        }
     }
 
-    form.addEventListener("submit", function (event) {
+    form.addEventListener("submit", async function (event) {
         event.preventDefault();
+        trackedOrderId = orderInput.value.trim();
+        trackedPhone = phoneInput.value.trim();
+        lastStatus = "";
+        result.hidden = true;
+        statusUpdate.hidden = true;
+        showMessage("Looking up your order...", false);
+        submitButton.disabled = true;
+
         try {
-            const order = findVerifiedOrder();
-            if (!order) {
-                verifiedOrderId = null;
-                result.hidden = true;
-                message.textContent = "We couldn't find an order with that number and phone combination.";
-                message.hidden = false;
-                return;
-            }
-            verifiedOrderId = order.orderId;
-            message.hidden = true;
-            statusUpdate.hidden = true;
-            renderOrder(order);
-        } catch (error) {
-            verifiedOrderId = null;
-            result.hidden = true;
-            message.textContent = "Order data could not be loaded. Check the saved order data or browser storage settings.";
-            message.hidden = false;
-            console.error("Could not load Bloom Café order tracking:", error);
+            await refreshOrder();
+        } finally {
+            submitButton.disabled = false;
         }
     });
 
-    window.addEventListener("storage", function (event) {
-        if (!verifiedOrderId || (event.key !== store.storageKey && event.key !== null)) {
-            return;
-        }
-        refreshTrackedOrder();
+    window.addEventListener("focus", function () {
+        refreshOrder();
     });
-    window.addEventListener("focus", refreshTrackedOrder);
+
     document.addEventListener("visibilitychange", function () {
         if (!document.hidden) {
-            refreshTrackedOrder();
+            refreshOrder();
         }
     });
 
-    function refreshTrackedOrder() {
-        if (!verifiedOrderId) {
-            return;
-        }
-        try {
-            const order = store.loadOrders().find(item => item.orderId === verifiedOrderId);
-            if (order) {
-                if (lastSeenStatus && lastSeenStatus !== order.status) {
-                    statusUpdate.textContent = order.orderId + " status changed from " +
-                        lastSeenStatus + " to " + order.status + ".";
-                    statusUpdate.hidden = false;
-                }
-                renderOrder(order);
-            }
-        } catch (error) {
-            result.hidden = true;
-            message.textContent = "Order data could not be refreshed. Check the saved order data or browser storage settings.";
-            message.hidden = false;
-            console.error("Could not refresh Bloom Café order tracking:", error);
-        }
-    });
+    const query = new URLSearchParams(window.location.search);
+    const orderId = query.get("orderId") || query.get("order");
+    if (orderId) {
+        orderInput.value = orderId;
+        phoneInput.focus();
+    }
+    document.getElementById("trackYear").textContent = String(new Date().getFullYear());
 });

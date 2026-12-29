@@ -424,10 +424,14 @@ if (cartFooterYear) {
 
 
 
-document.addEventListener("DOMContentLoaded", function () {
-
+productsReady.then(function () {
     renderCartItems();
-
+}).catch(function (error) {
+    console.error("Could not load products for the cart:", error);
+    const cartList = document.getElementById("cartItemsList");
+    if (cartList) {
+        cartList.textContent = "Your cart could not be loaded. Please try again.";
+    }
 });
 
 

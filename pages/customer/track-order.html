@@ -26,7 +26,7 @@
     <main class="customer-orders-main track-main">
         <p class="customer-eyebrow">BLOOM CAFÉ ORDER TRACKING</p>
         <h1>Track your order</h1>
-        <p class="customer-intro">Enter your order number and the phone number used at checkout to see the latest progress.</p>
+        <p class="customer-intro">Enter your order number and checkout phone number to see the latest status saved by Bloom Café.</p>
 
         <form class="track-form" id="trackOrderForm">
             <label for="orderNumberInput">Order number</label>
@@ -49,10 +49,12 @@
             </div>
             <div class="tracking-order-info" id="trackedOrderInfo"></div>
             <p class="tracking-message" id="trackingStatusMessage"></p>
+            <h3>Items in this order</h3>
+            <ol class="customer-history-list" id="trackingItems"></ol>
             <h3>Order progress</h3>
             <ol class="customer-timeline" id="trackingTimeline"></ol>
             <div class="tracking-history">
-                <h3>Status history</h3>
+                <h3>Latest status update</h3>
                 <ol class="customer-history-list" id="trackingHistory"></ol>
             </div>
             <a class="customer-secondary-button" href="my-orders.html">View My Orders</a>
@@ -64,7 +66,6 @@
         <a href="../index.html">Back to Bloom Café</a>
     </footer>
 
-    <script src="../../js/order-store.js"></script>
     <script src="../../js/track-order.js"></script>
 </body>
 </html>

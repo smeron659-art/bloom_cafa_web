@@ -66,6 +66,7 @@ document.addEventListener("DOMContentLoaded", function () {
     );
 
     const statusElement = document.getElementById("orderStatus");
+    const successMessage = document.getElementById("successMessage");
     function updateStatus(status) {
         const currentStatus = status || "Pending";
         statusElement.textContent = currentStatus;
@@ -76,6 +77,58 @@ document.addEventListener("DOMContentLoaded", function () {
     const trackOrderLink = document.getElementById("trackOrderLink");
     trackOrderLink.href = "customer/track-order.html?orderId=" +
         encodeURIComponent(order.orderId);
+
+    const statusMessages = {
+        Pending: "Your order has been received by Bloom Café.",
+        Confirmed: "Bloom Café has confirmed your order.",
+        Preparing: "The kitchen is preparing your food.",
+        Ready: "Your order is ready.",
+        Completed: "Your order is complete.",
+        Cancelled: "This order has been cancelled."
+    };
+    const databaseOrderId = String(order.orderId).replace(/^BLM-/i, "");
+    if (/^\d+$/.test(databaseOrderId) && customer.phone) {
+        let isRefreshingStatus = false;
+
+        async function refreshDatabaseStatus() {
+            if (isRefreshingStatus) {
+                return;
+            }
+            isRefreshingStatus = true;
+            try {
+                const response = await fetch("../Php/track-order.php", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        orderId: databaseOrderId,
+                        phone: customer.phone
+                    })
+                });
+                const result = await response.json();
+                if (!response.ok || !result.success) {
+                    throw new Error(result.message || "Latest order status is unavailable.");
+                }
+                updateStatus(result.order.status);
+                successMessage.textContent =
+                    statusMessages[result.order.status] || "Your order status is " + result.order.status + ".";
+            } catch (error) {
+                successMessage.textContent =
+                    "Your order was placed, but its latest status could not be loaded. Use Track This Order to check again.";
+                console.error("Could not refresh the Bloom Café order status:", error);
+            } finally {
+                isRefreshingStatus = false;
+            }
+        }
+
+        refreshDatabaseStatus();
+        window.setInterval(refreshDatabaseStatus, 15000);
+        window.addEventListener("focus", refreshDatabaseStatus);
+        document.addEventListener("visibilitychange", function () {
+            if (!document.hidden) {
+                refreshDatabaseStatus();
+            }
+        });
+    }
 
     const deliveryDetails = document.getElementById("deliveryDetails");
 
@@ -135,18 +188,4 @@ document.addEventListener("DOMContentLoaded", function () {
     setText("taxAmount", formatMoney(totals.tax));
     setText("totalAmount", formatMoney(totals.total));
 
-    window.addEventListener("storage", function (event) {
-        if (event.key !== window.BloomOrderStore.storageKey && event.key !== null) {
-            return;
-        }
-        try {
-            const latestOrder = window.BloomOrderStore.loadOrders()
-                .find(savedOrder => savedOrder.orderId === order.orderId);
-            if (latestOrder) {
-                updateStatus(latestOrder.status);
-            }
-        } catch (error) {
-            console.error("Could not refresh Bloom Café order status:", error);
-        }
-    });
 });

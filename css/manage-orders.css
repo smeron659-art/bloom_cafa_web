@@ -1,0 +1,146 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #F7F4EC;
+    color: #292B29;
+    padding: 40px;
+}
+
+.container {
+    max-width: 1300px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+.page-header {
+    margin-bottom: 35px;
+}
+
+.page-header h1 {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    color: #28494D;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    color: #77766F;
+    font-size: 15px;
+}
+
+.orders-card {
+    background-color: #FFFFFF;
+    padding: 30px;
+    border-radius: 14px;
+    border: 1px solid #E5DFD2;
+    box-shadow: 0 5px 20px rgba(41, 43, 41, 0.05);
+}
+
+.orders-card h2 {
+    font-family: Georgia, serif;
+    color: #28494D;
+    font-size: 24px;
+    margin-bottom: 25px;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.orders-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+}
+
+.orders-table th {
+    background-color: #28494D;
+    color: #FFFFFF;
+    padding: 16px 12px;
+    text-align: left;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.orders-table td {
+    padding: 17px 12px;
+    border-bottom: 1px solid #E5DFD2;
+    font-size: 13px;
+}
+
+.orders-table tbody tr:hover {
+    background-color: #F7F4EC;
+}
+
+.view-btn {
+    display: inline-block;
+    padding: 9px 18px;
+    background-color: #28494D;
+    color: #FFFFFF;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.view-btn:hover {
+    background-color: #C99A43;
+}
+
+@media (max-width: 650px) {
+    body {
+        padding: 20px;
+    }
+
+    .orders-card {
+        padding: 20px;
+    }
+
+.status {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status.pending {
+    background-color: #FFF2D8;
+    color: #A36B12;
+}
+
+.status.confirmed {
+    background-color: #E3EEF5;
+    color: #315769;
+}
+
+.status.preparing {
+    background-color: #FCE8D5;
+    color: #A85C19;
+}
+
+.status.ready {
+    background-color: #E8E5F5;
+    color: #62518D;
+}
+
+.status.completed {
+    background-color: #E5F2E8;
+    color: #287344;
+}
+
+.status.cancelled {
+    background-color: #FCE8E6;
+    color: #B3261E;
+}
+
+}
