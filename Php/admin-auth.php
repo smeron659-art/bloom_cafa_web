@@ -43,3 +43,51 @@ function requireAdmin()
     header("Location: " . $loginUrl);
     exit;
 }
+
+function requireMainAdmin()
+{
+    requireAdmin();
+    require_once __DIR__ . "/conn.php";
+
+    try {
+        $pdo->exec("USE bloom_cafe");
+        $statement = $pdo->prepare(
+            "SELECT staff_id
+             FROM staff
+             WHERE staff_id = :staff_id
+               AND role = 'admin'
+               AND is_active = 1
+               AND is_main_admin = 1
+             LIMIT 1"
+        );
+        $statement->execute([
+            ":staff_id" => (int) $_SESSION["admin_id"]
+        ]);
+
+        if (!$statement->fetch()) {
+            adminAuthDeny(403, "Only the main administrator can manage staff.");
+        }
+        $_SESSION["admin_is_main"] = true;
+    } catch (PDOException $e) {
+        error_log("Bloom Cafe main administrator authorization failed: " . $e->getMessage());
+        adminAuthDeny(500, "Staff authorization is temporarily unavailable.");
+    }
+}
+
+function adminAuthDeny($status, $message)
+{
+    http_response_code($status);
+
+    $acceptsJson = strpos($_SERVER["HTTP_ACCEPT"] ?? "", "application/json") !== false;
+    if ($acceptsJson) {
+        header("Content-Type: application/json; charset=utf-8");
+        echo json_encode([
+            "success" => false,
+            "message" => $message
+        ]);
+        exit;
+    }
+
+    header("Content-Type: text/plain; charset=utf-8");
+    exit($message);
+}

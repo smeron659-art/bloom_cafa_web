@@ -28,7 +28,7 @@ if ($email === "" || !is_string($password) || $password === "") {
 try {
     $pdo->exec("USE bloom_cafe");
     $statement = $pdo->prepare(
-        "SELECT staff_id, staff_name, email, password, role
+        "SELECT staff_id, staff_name, email, password, role, is_main_admin
          FROM staff
          WHERE email = :email
            AND role = 'admin'
@@ -51,6 +51,7 @@ try {
     $_SESSION["admin_id"] = (int) $admin["staff_id"];
     $_SESSION["admin_name"] = $admin["staff_name"];
     $_SESSION["admin_role"] = $admin["role"];
+    $_SESSION["admin_is_main"] = (int) $admin["is_main_admin"] === 1;
 
     echo json_encode([
         "success" => true,

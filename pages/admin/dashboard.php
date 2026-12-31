@@ -22,6 +22,9 @@ requireAdmin();
             <a class="active" href="dashboard.php" aria-current="page">Dashboard</a>
             <a href="../../Php/manage-foods.php">Manage foods</a>
             <a href="../../Php/manage-orders.php">Manage orders</a>
+            <?php if (!empty($_SESSION["admin_is_main"])): ?>
+                <a href="../../Php/manage-staff.php">Manage Staff</a>
+            <?php endif; ?>
             <a href="../index.html">View café <span aria-hidden="true">↗</span></a>
             <form action="../../Php/admin-logout.php" method="POST">
                 <button class="admin-logout" type="submit">Sign out</button>
